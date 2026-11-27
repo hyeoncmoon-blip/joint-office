@@ -613,8 +613,8 @@
   };
 
   var ui = { status: "all", assignee: "all" };
-  var state = load();
   var lastSaved = null;
+  var state = load();
 
   /* ── storage ── */
   function clone(obj) { return JSON.parse(JSON.stringify(obj)); }
