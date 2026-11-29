@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>합동 비서실 · 공용 사무실 보드 (샘플 시안)</title>
-<meta name="description" content="여러 분과 각자의 비서가 함께 열어보는 공용 사무실 보드 샘플 시안입니다. 공지, 멤버 현황, 공동 할 일, 공유 자료를 한 화면에서 확인합니다." />
-<meta property="og:title" content="🏢 합동 비서실 · 샘플 시안" />
-<meta property="og:description" content="여러 분과 각자의 비서가 함께 열어보는 공용 사무실 보드입니다." />
+<title>문현철 님의 개인 AI 작업실 · 봄날 · Claude · Aside</title>
+<meta name="description" content="봄날(피클)·Claude·Aside와 함께 쓰는 개인 AI 작업실입니다. AI 팀 역할 현황, 작업 보드, 빠른 도구 링크, AI 지시문 보관함을 한 화면에서 관리합니다." />
+<meta name="robots" content="noindex" />
+<meta property="og:title" content="🛠️ 문현철 님의 개인 AI 작업실" />
+<meta property="og:description" content="봄날(피클) · Claude · Aside 협업 보드" />
 <meta name="theme-color" content="#f5f6f8" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8F%A2%3C/text%3E%3C/svg%3E" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%9B%A0%EF%B8%8F%3C/text%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <style>
@@ -53,6 +54,7 @@
   a{color:var(--accent-ink);text-decoration:none}
   :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
   .wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 20px}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
   /* ── top bar ── */
   .topbar{
@@ -66,15 +68,15 @@
     display:flex;align-items:center;gap:18px;
     min-height:68px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap;
   }
-  .brand{display:flex;align-items:center;gap:10px;flex:0 0 auto;color:inherit}
+  .brand{display:flex;align-items:center;gap:10px;flex:0 0 auto;color:inherit;min-width:0}
   .brand-mark{
-    width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
+    width:38px;height:38px;flex:0 0 38px;border-radius:12px;display:grid;place-items:center;
     background:linear-gradient(160deg,#ffffff,#eef0ff);
     border:1px solid #e2e4f4;box-shadow:inset 0 1px 0 #fff,0 4px 12px -8px rgba(79,70,229,.5);
     font-size:19px;
   }
-  .brand-text{display:flex;align-items:center;gap:8px}
-  .brand-text strong{font-size:18px;font-weight:750;letter-spacing:-.02em}
+  .brand-text{display:flex;align-items:center;gap:8px;min-width:0}
+  .brand-text strong{font-size:18px;font-weight:750;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .pill{
     display:inline-flex;align-items:center;gap:5px;
     padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:650;
@@ -143,26 +145,6 @@
     box-shadow:var(--shadow);
   }
 
-  /* ── 1) notices ── */
-  .notice-list{display:grid;gap:12px}
-  .notice{padding:18px 20px;position:relative}
-  .notice.pinned{border-color:#dcdefb;background:linear-gradient(180deg,#fbfbff,#fff 60%)}
-  .notice-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
-  .tag{
-    display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:7px;
-    font-size:11.5px;font-weight:700;background:#f2f3f7;color:var(--text-2);border:1px solid var(--line);
-  }
-  .tag.pin{background:var(--accent-soft);color:var(--accent-ink);border-color:#dfe2ff}
-  .notice-meta{margin-left:auto;color:var(--text-3);font-size:12px;font-weight:550}
-  .notice h3{margin:0 0 6px;font-size:15.5px;font-weight:720;letter-spacing:-.02em}
-  .notice p{margin:0;color:var(--text-2);font-size:13.8px;white-space:pre-wrap}
-  .notice-actions{display:flex;gap:6px;margin-top:12px}
-  .notice [contenteditable="true"]{
-    outline:none;background:#fff;border:1px dashed #c9cdf7;border-radius:8px;padding:4px 7px;
-  }
-  .notice [contenteditable="true"]:focus{border-style:solid;border-color:var(--accent);box-shadow:0 0 0 3px rgba(79,70,229,.1)}
-  .notice.editing{box-shadow:0 0 0 3px rgba(79,70,229,.08),var(--shadow)}
-
   /* ── forms ── */
   .form-card{padding:16px 18px;margin-top:12px;background:var(--surface-2);border:1px solid var(--line);border-radius:16px}
   .form-row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
@@ -178,9 +160,9 @@
   textarea.input{resize:vertical;min-height:72px;line-height:1.55}
   .form-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
 
-  /* ── 2) members ── */
-  .members{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-  .member{padding:18px;display:flex;flex-direction:column;gap:14px;transition:box-shadow .18s,transform .18s}
+  /* ── 1) team ── */
+  .team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .member{padding:18px;display:flex;flex-direction:column;gap:13px;transition:box-shadow .18s,transform .18s}
   .member:hover{box-shadow:var(--shadow-lift);transform:translateY(-2px)}
   .member-top{display:flex;align-items:center;gap:11px}
   .avatar{
@@ -190,49 +172,59 @@
   }
   .avatar.b{background:linear-gradient(160deg,#e6f6f2,#d7efe8);color:#0a6b52;border-color:#cfeee3}
   .avatar.c{background:linear-gradient(160deg,#fff2e4,#ffe7cf);color:#96520a;border-color:#f8e3cb}
-  .member-name{margin:0;font-size:15px;font-weight:720;letter-spacing:-.02em;line-height:1.3}
+  .member-id{min-width:0}
+  .member-name{margin:0;font-size:15px;font-weight:720;letter-spacing:-.02em;line-height:1.3;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .member-name .tag{font-size:10.5px;padding:1px 6px}
   .member-role{margin:1px 0 0;font-size:12px;color:var(--text-3);font-weight:550}
   .status{
     display:inline-flex;align-items:center;gap:5px;margin-left:auto;
-    padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap;
+    padding:4px 10px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap;
+    border:1px solid transparent;transition:transform .12s,box-shadow .16s;
   }
+  .status:hover{box-shadow:0 2px 8px rgba(16,24,40,.1)}
+  .status:active{transform:translateY(1px)}
   .status i{width:6px;height:6px;border-radius:50%;background:currentColor;display:block}
-  .s-doing{background:var(--doing-bg);color:var(--doing-ink)}
-  .s-done{background:var(--done-bg);color:var(--done-ink)}
-  .s-todo{background:var(--todo-bg);color:var(--todo-ink)}
-  .member-focus{
-    padding:11px 12px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);
+  .s-doing{background:var(--doing-bg);color:var(--doing-ink);border-color:#f3e0c2}
+  .s-done{background:var(--done-bg);color:var(--done-ink);border-color:#cfeee0}
+  .s-todo{background:var(--todo-bg);color:var(--todo-ink);border-color:#e0e5ee}
+  .role-list{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+  .role-list li{
+    font-size:11.6px;font-weight:620;color:var(--text-2);
+    background:var(--surface-2);border:1px solid var(--line);border-radius:7px;padding:3px 8px;
   }
-  .member-focus span{display:block;font-size:11px;font-weight:650;color:var(--text-3);margin-bottom:3px}
-  .member-focus strong{font-size:13.4px;font-weight:650;color:var(--text);letter-spacing:-.01em}
+  .member-focus{
+    padding:10px 12px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);
+  }
+  .member-focus span{display:block;font-size:11px;font-weight:650;color:var(--text-3);margin-bottom:2px}
+  .member-focus .focus-edit{
+    font-size:13.2px;font-weight:650;color:var(--text);letter-spacing:-.01em;line-height:1.5;
+    border-radius:7px;padding:2px 4px;margin:-2px -4px;min-height:1.5em;
+  }
+  .member-focus .focus-edit:empty::before{content:attr(data-placeholder);color:#a9b0bd;font-weight:550}
+  .focus-edit:hover,.memo:hover{background:#f4f5fa}
+  .focus-edit:focus,.memo:focus{outline:none;background:#fff;box-shadow:0 0 0 2px rgba(79,70,229,.18)}
   .memo{
-    font-size:13px;color:var(--text-2);line-height:1.6;border-radius:9px;padding:5px 7px;margin:-5px -7px;
+    font-size:12.9px;color:var(--text-2);line-height:1.6;border-radius:9px;padding:5px 7px;margin:-5px -7px;
     min-height:1.6em;transition:background .15s,box-shadow .15s;
   }
-  .memo:hover{background:#f7f8fb}
-  .memo:focus{outline:none;background:#fff;box-shadow:0 0 0 2px rgba(79,70,229,.18)}
   .memo:empty::before{content:attr(data-placeholder);color:#a9b0bd}
   .member-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}
   .member-foot .load{font-size:11.5px;color:var(--text-3);font-weight:550}
 
-  /* ── 3) tasks ── */
-  .filterbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
-  .chips{display:flex;gap:6px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:4px;box-shadow:var(--shadow)}
+  /* ── 2) tasks ── */
+  .filterbar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+  .filter-group{display:flex;align-items:center;gap:8px;min-width:0}
+  .filter-label{font-size:11.5px;font-weight:700;color:var(--text-3);white-space:nowrap}
+  .chips{display:flex;gap:4px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:4px;box-shadow:var(--shadow);max-width:100%;overflow-x:auto}
   .chip{
-    border:0;background:transparent;border-radius:9px;padding:6px 12px;
-    font-size:12.8px;font-weight:650;color:var(--text-2);
+    border:0;background:transparent;border-radius:9px;padding:6px 11px;
+    font-size:12.6px;font-weight:650;color:var(--text-2);white-space:nowrap;
   }
   .chip:hover{background:#f3f4f8}
   .chip[aria-pressed="true"]{background:var(--text);color:#fff}
   .chip .cnt{font-weight:700;opacity:.62;margin-left:3px;font-size:11.5px}
-  .select-wrap{margin-left:auto}
-  .select-wrap .input{min-width:132px;padding:7px 10px;font-size:12.8px;font-weight:600}
 
   .task-list{overflow:hidden}
-  .task-group-label{
-    padding:12px 18px 6px;font-size:11.5px;font-weight:700;color:var(--text-3);
-    letter-spacing:.02em;background:var(--surface-2);border-bottom:1px solid var(--line);
-  }
   .task{
     display:flex;align-items:flex-start;gap:12px;padding:13px 18px;
     border-bottom:1px solid #f0f1f5;background:#fff;transition:background .14s;
@@ -263,6 +255,7 @@
   .p-high{background:#fdeceb;color:#b3261e}
   .p-mid{background:#fff5e6;color:#9a5b06}
   .p-low{background:#eef2f7;color:#4a5568}
+  .task-state{font-size:11.5px;color:var(--text-3);font-weight:600}
   .task-right{display:flex;align-items:center;gap:6px;flex:0 0 auto}
   .icon-btn{
     border:0;background:transparent;color:var(--text-3);width:28px;height:28px;border-radius:8px;
@@ -272,10 +265,10 @@
   .icon-btn.del:hover{background:#fdeeeb;color:var(--danger)}
   .empty{padding:30px 18px;text-align:center;color:var(--text-3);font-size:13.5px}
 
-  /* ── 4) links ── */
+  /* ── 3) links ── */
   .links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
   .link-card{
-    display:flex;flex-direction:column;gap:10px;padding:16px;background:#fff;
+    display:flex;flex-direction:column;gap:9px;padding:16px;background:#fff;
     border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow);
     transition:box-shadow .18s,transform .18s,border-color .18s;position:relative;
   }
@@ -284,15 +277,26 @@
     width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:15px;
     background:#f4f5fa;border:1px solid var(--line);
   }
-  .link-title{font-size:13.8px;font-weight:680;letter-spacing:-.01em;margin:0;word-break:break-word}
-  .link-desc{font-size:12.3px;color:var(--text-3);margin:0}
-  .link-foot{display:flex;align-items:center;gap:6px;margin-top:auto}
-  .link-open{
-    font-size:12px;font-weight:700;color:var(--accent-ink);
-  }
+  .link-title{font-size:13.8px;font-weight:680;letter-spacing:-.01em;margin:0;word-break:break-word;padding-right:18px}
+  .link-desc{font-size:12.3px;color:var(--text-3);margin:0;word-break:break-word}
+  .link-foot{display:flex;align-items:center;gap:6px;margin-top:auto;flex-wrap:wrap}
+  .link-open{font-size:12px;font-weight:700;color:var(--accent-ink)}
   .link-open:hover{text-decoration:underline}
   .link-card .icon-btn{position:absolute;top:10px;right:8px;opacity:0;transition:opacity .15s}
   .link-card:hover .icon-btn,.link-card:focus-within .icon-btn{opacity:1}
+  @media (hover:none){.link-card .icon-btn{opacity:1}}
+
+  /* ── 4) prompts ── */
+  .prompts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .prompt-card{padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+  .prompt-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .prompt-title{margin:0;font-size:13.8px;font-weight:720;letter-spacing:-.01em;word-break:break-word}
+  .prompt-body{
+    margin:0;font-size:12.7px;color:var(--text-2);white-space:pre-wrap;word-break:break-word;
+    background:var(--surface-2);border:1px solid var(--line);border-radius:11px;
+    padding:10px 12px;max-height:170px;overflow:auto;line-height:1.65;
+  }
+  .prompt-foot{display:flex;align-items:center;gap:6px;margin-top:auto}
 
   /* ── footer ── */
   .footer-note{
@@ -314,34 +318,36 @@
   }
   .toast.show{opacity:1;transform:translate(-50%,0)}
 
-  @media (max-width:960px){
-    .members{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .links{grid-template-columns:repeat(2,minmax(0,1fr))}
+  @media (max-width:1000px){
     .overview{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .links{grid-template-columns:repeat(3,minmax(0,1fr))}
+  }
+  @media (max-width:900px){
+    .team{grid-template-columns:1fr;gap:11px}
+    .prompts{grid-template-columns:1fr}
+    .links{grid-template-columns:repeat(2,minmax(0,1fr))}
   }
   @media (max-width:720px){
     body{font-size:14.5px}
     .wrap{padding:0 16px}
     .topbar-inner{min-height:auto;gap:10px;padding-top:12px}
-    .brand-desc{flex:1 1 100%;border-left:0;padding-left:0;order:3;font-size:13px;
+    .brand-text strong{font-size:16px}
+    .brand-desc{flex:1 1 100%;border-left:0;padding-left:0;order:3;font-size:12.8px;
       padding-top:9px;margin-top:2px;border-top:1px solid var(--line)}
     .topbar-actions{margin-left:auto}
     .overview{margin:18px 0 22px;gap:9px}
     .stat{padding:12px 13px}
     .stat dd{font-size:18px}
     .stat dd small{font-size:11px;margin-left:2px}
-    .members,.links{grid-template-columns:1fr;gap:11px}
     .section{margin-top:28px}
     .section-title h2{font-size:16px}
     .section-sub{display:none}
-    .notice{padding:15px 16px}
     .task{padding:12px 14px;gap:10px}
-    .filterbar{overflow-x:auto;padding-bottom:2px;-webkit-overflow-scrolling:touch}
-    .select-wrap{margin-left:0;width:100%}
-    .select-wrap .input{width:100%}
+    .filterbar{gap:10px}
+    .filter-group{width:100%}
+    .chips{flex:1 1 auto}
     .form-row{flex-direction:column;align-items:stretch}
     .field.grow{flex:1 1 auto}
-    .form-actions{justify-content:stretch}
     .form-actions .btn{flex:1}
     .toast{left:16px;right:16px;transform:translateY(16px);max-width:none;text-align:center}
     .toast.show{transform:translateY(0)}
@@ -356,16 +362,15 @@
 
 <header class="topbar">
   <div class="wrap topbar-inner">
-    <a class="brand" href="#top" aria-label="합동 비서실 홈">
-      <span class="brand-mark" aria-hidden="true">🏢</span>
+    <a class="brand" href="#top" aria-label="개인 AI 작업실 홈">
+      <span class="brand-mark" aria-hidden="true">🛠️</span>
       <span class="brand-text">
-        <strong>합동 비서실</strong>
-        <span class="pill">샘플 시안</span>
+        <strong>문현철 님의 개인 AI 작업실</strong>
       </span>
     </a>
-    <p class="brand-desc">여러 분과 각자의 비서가 함께 열어보는 공용 사무실 보드입니다.</p>
+    <p class="brand-desc">봄날(피클) · Claude · Aside 협업 보드</p>
     <div class="topbar-actions">
-      <button class="btn btn-ghost btn-sm" id="resetBtn" type="button">샘플 초기화</button>
+      <button class="btn btn-ghost btn-sm" id="resetBtn" type="button">기본값 초기화</button>
     </div>
   </div>
 </header>
@@ -373,80 +378,54 @@
 <main class="wrap" id="top">
 
   <dl class="overview" aria-label="오늘 현황">
-    <div class="stat"><dt>오늘의 안건</dt><dd id="statOpen">–<small>건</small></dd></div>
+    <div class="stat"><dt>열린 작업</dt><dd id="statOpen">–<small>건</small></dd></div>
+    <div class="stat"><dt>진행 중</dt><dd id="statDoing">–<small>건</small></dd></div>
     <div class="stat"><dt>완료</dt><dd id="statDone" class="accent">–<small>건</small></dd></div>
-    <div class="stat"><dt>참여 멤버</dt><dd id="statMembers">–<small>명</small></dd></div>
-    <div class="stat"><dt>공유 자료</dt><dd id="statLinks">–<small>개</small></dd></div>
+    <div class="stat"><dt>지시문 · 메모</dt><dd id="statPrompts">–<small>개</small></dd></div>
   </dl>
 
-  <!-- 1) 공용 공지 -->
-  <section class="section" aria-labelledby="h-notice">
+  <!-- 1) AI 팀 -->
+  <section class="section" aria-labelledby="h-team">
     <div class="section-head">
       <div class="section-title">
         <span class="num">1</span>
-        <h2 id="h-notice">공용 공지 &amp; 오늘의 안건</h2>
-        <span class="section-sub">고정 공지와 빠른 메모</span>
-      </div>
-      <button class="btn btn-sm" type="button" id="noticeAddBtn">+ 공지 추가</button>
-    </div>
-
-    <div class="notice-list" id="noticeList"></div>
-
-    <form class="form-card" id="noticeForm" hidden>
-      <div class="form-row">
-        <div class="field grow">
-          <label for="noticeTitle">공지 제목</label>
-          <input class="input" id="noticeTitle" type="text" maxlength="80" placeholder="예: 이번 주 공용 일정 조정" required />
-        </div>
-      </div>
-      <div class="form-row" style="margin-top:10px">
-        <div class="field grow">
-          <label for="noticeBody">내용</label>
-          <textarea class="input" id="noticeBody" maxlength="400" placeholder="함께 알아야 할 내용을 적어 주세요." required></textarea>
-        </div>
-      </div>
-      <div class="form-actions">
-        <button class="btn btn-sm" type="button" id="noticeCancel">취소</button>
-        <button class="btn btn-primary btn-sm" type="submit">공지 등록</button>
-      </div>
-    </form>
-  </section>
-
-  <!-- 2) 멤버 · 비서 -->
-  <section class="section" aria-labelledby="h-members">
-    <div class="section-head">
-      <div class="section-title">
-        <span class="num">2</span>
-        <h2 id="h-members">멤버 · 비서별 현황</h2>
-        <span class="section-sub">메모는 눌러서 바로 수정</span>
+        <h2 id="h-team">나의 AI 팀 역할 현황</h2>
+        <span class="section-sub">배지를 눌러 상태 변경 · 집중 메모는 바로 수정</span>
       </div>
     </div>
-    <div class="members" id="memberList"></div>
+    <div class="team" id="teamList"></div>
   </section>
 
-  <!-- 3) 공동 할 일 -->
+  <!-- 2) 작업 보드 -->
   <section class="section" aria-labelledby="h-tasks">
     <div class="section-head">
       <div class="section-title">
-        <span class="num">3</span>
-        <h2 id="h-tasks">공동 할 일 &amp; 일정 보드</h2>
+        <span class="num">2</span>
+        <h2 id="h-tasks">작업 보드</h2>
         <span class="section-sub">체크하면 완료로 저장</span>
       </div>
-      <button class="btn btn-primary btn-sm" type="button" id="taskAddBtn">+ 새 안건/할 일 추가</button>
+      <button class="btn btn-primary btn-sm" type="button" id="taskAddBtn">+ 새 작업</button>
     </div>
 
     <div class="filterbar">
-      <div class="chips" role="group" aria-label="상태 필터">
-        <button class="chip" type="button" data-status="all" aria-pressed="true">전체<span class="cnt" data-cnt="all"></span></button>
-        <button class="chip" type="button" data-status="todo" aria-pressed="false">진행 전<span class="cnt" data-cnt="todo"></span></button>
-        <button class="chip" type="button" data-status="doing" aria-pressed="false">진행 중<span class="cnt" data-cnt="doing"></span></button>
-        <button class="chip" type="button" data-status="done" aria-pressed="false">완료<span class="cnt" data-cnt="done"></span></button>
+      <div class="filter-group">
+        <span class="filter-label">담당</span>
+        <div class="chips" role="group" aria-label="담당 필터">
+          <button class="chip" type="button" data-fassignee="all" aria-pressed="true">전체<span class="cnt" data-acnt="all"></span></button>
+          <button class="chip" type="button" data-fassignee="봄날" aria-pressed="false">봄날<span class="cnt" data-acnt="봄날"></span></button>
+          <button class="chip" type="button" data-fassignee="Claude" aria-pressed="false">Claude<span class="cnt" data-acnt="Claude"></span></button>
+          <button class="chip" type="button" data-fassignee="Aside" aria-pressed="false">Aside<span class="cnt" data-acnt="Aside"></span></button>
+          <button class="chip" type="button" data-fassignee="직접" aria-pressed="false">직접<span class="cnt" data-acnt="직접"></span></button>
+        </div>
       </div>
-      <div class="select-wrap">
-        <label class="visually-hidden" for="assigneeFilter" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">담당 필터</label>
-        <select class="input" id="assigneeFilter" aria-label="담당 필터">
-          <option value="all">담당 · 전체</option>
-        </select>
+      <div class="filter-group">
+        <span class="filter-label">상태</span>
+        <div class="chips" role="group" aria-label="상태 필터">
+          <button class="chip" type="button" data-fstatus="all" aria-pressed="true">전체<span class="cnt" data-scnt="all"></span></button>
+          <button class="chip" type="button" data-fstatus="todo" aria-pressed="false">대기<span class="cnt" data-scnt="todo"></span></button>
+          <button class="chip" type="button" data-fstatus="doing" aria-pressed="false">진행중<span class="cnt" data-scnt="doing"></span></button>
+          <button class="chip" type="button" data-fstatus="done" aria-pressed="false">완료<span class="cnt" data-scnt="done"></span></button>
+        </div>
       </div>
     </div>
 
@@ -455,18 +434,18 @@
     <form class="form-card" id="taskForm" hidden>
       <div class="form-row">
         <div class="field grow">
-          <label for="taskTitle">할 일 / 안건</label>
-          <input class="input" id="taskTitle" type="text" maxlength="90" placeholder="예: 12월 공용 일정표 초안 정리" required />
+          <label for="taskTitle">할 일</label>
+          <input class="input" id="taskTitle" type="text" maxlength="90" placeholder="예: 특약 원문 DB 정리" required />
         </div>
-        <div class="field" style="flex:0 0 130px">
+        <div class="field" style="flex:0 0 120px">
           <label for="taskAssignee">담당</label>
           <select class="input" id="taskAssignee"></select>
         </div>
-        <div class="field" style="flex:0 0 150px">
+        <div class="field" style="flex:0 0 148px">
           <label for="taskDue">마감일</label>
           <input class="input" id="taskDue" type="date" />
         </div>
-        <div class="field" style="flex:0 0 110px">
+        <div class="field" style="flex:0 0 104px">
           <label for="taskPrio">중요도</label>
           <select class="input" id="taskPrio">
             <option value="보통">보통</option>
@@ -477,18 +456,18 @@
       </div>
       <div class="form-actions">
         <button class="btn btn-sm" type="button" id="taskCancel">취소</button>
-        <button class="btn btn-primary btn-sm" type="submit">할 일 등록</button>
+        <button class="btn btn-primary btn-sm" type="submit">작업 등록</button>
       </div>
     </form>
   </section>
 
-  <!-- 4) 공유 자료 -->
+  <!-- 3) 빠른 도구 · 링크 -->
   <section class="section" aria-labelledby="h-links">
     <div class="section-head">
       <div class="section-title">
-        <span class="num">4</span>
-        <h2 id="h-links">공유 자료 · 링크함</h2>
-        <span class="section-sub">자주 쓰는 문서 바로가기</span>
+        <span class="num">3</span>
+        <h2 id="h-links">빠른 도구 · 링크함</h2>
+        <span class="section-sub">자주 여는 화면 바로가기</span>
       </div>
       <button class="btn btn-sm" type="button" id="linkAddBtn">+ 링크 추가</button>
     </div>
@@ -499,21 +478,21 @@
       <div class="form-row">
         <div class="field grow">
           <label for="linkTitle">이름</label>
-          <input class="input" id="linkTitle" type="text" maxlength="60" placeholder="예: 공용 일정표" required />
+          <input class="input" id="linkTitle" type="text" maxlength="60" placeholder="예: 스레드 @ins.bomnal" required />
         </div>
-        <div class="field" style="flex:0 0 150px">
+        <div class="field" style="flex:0 0 140px">
           <label for="linkTag">분류</label>
-          <input class="input" id="linkTag" type="text" maxlength="14" placeholder="Sheets / 문서" />
+          <input class="input" id="linkTag" type="text" maxlength="14" placeholder="스레드 / 폼 / 노션" />
         </div>
       </div>
       <div class="form-row" style="margin-top:10px">
         <div class="field grow">
           <label for="linkUrl">주소 (https://)</label>
-          <input class="input" id="linkUrl" type="url" placeholder="https://example.com/…" required />
+          <input class="input" id="linkUrl" type="url" placeholder="https://…" required />
         </div>
         <div class="field grow" style="flex:1 1 200px">
           <label for="linkDesc">한 줄 설명</label>
-          <input class="input" id="linkDesc" type="text" maxlength="70" placeholder="누가, 무엇에 쓰는 자료인지" />
+          <input class="input" id="linkDesc" type="text" maxlength="70" placeholder="무엇에 쓰는 화면인지" />
         </div>
       </div>
       <div class="form-actions">
@@ -523,15 +502,48 @@
     </form>
   </section>
 
+  <!-- 4) 지시문 보관함 -->
+  <section class="section" aria-labelledby="h-prompts">
+    <div class="section-head">
+      <div class="section-title">
+        <span class="num">4</span>
+        <h2 id="h-prompts">AI 지시문 · 메모 보관함</h2>
+        <span class="section-sub">복사해서 Claude·Aside에 바로 붙여넣기</span>
+      </div>
+      <button class="btn btn-sm" type="button" id="promptAddBtn">+ 지시문 추가</button>
+    </div>
+
+    <div class="prompts" id="promptList"></div>
+
+    <form class="form-card" id="promptForm" hidden>
+      <div class="form-row">
+        <div class="field grow">
+          <label for="promptTitle">제목</label>
+          <input class="input" id="promptTitle" type="text" maxlength="60" placeholder="예: 약관 PDF 정밀 분석 요청 (Claude)" required />
+        </div>
+      </div>
+      <div class="form-row" style="margin-top:10px">
+        <div class="field grow">
+          <label for="promptBody">내용</label>
+          <textarea class="input" id="promptBody" maxlength="2000" placeholder="복사할 지시문이나 메모를 적어 주세요." required></textarea>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-sm" type="button" id="promptCancel">취소</button>
+        <button class="btn btn-primary btn-sm" type="submit">지시문 저장</button>
+      </div>
+    </form>
+  </section>
+
   <div class="footer-note">
-    <strong>샘플 시안 안내</strong>
+    <strong>개인 작업실 안내</strong>
     <ul>
-      <li>이 페이지의 이름·일정·자료는 모두 <strong>예시 데이터</strong>이며 실제 인물 정보가 아닙니다.</li>
-      <li>추가·수정·체크한 내용은 <strong>지금 쓰는 브라우저에만</strong> 저장됩니다(localStorage). 다른 기기나 다른 분에게는 보이지 않습니다.</li>
-      <li>원하시면 같은 화면 그대로 <strong>실시간 다중 사용자 동기화</strong>(데이터베이스·노션 연동 등)로 확장할 수 있습니다.</li>
+      <li>이 페이지는 <strong>공개 주소</strong>입니다. 고객 실명·전화번호·주소·증권번호 같은 민감한 정보는 적지 마세요.</li>
+      <li>추가·수정·체크한 내용은 <strong>지금 쓰는 브라우저에만</strong> 저장됩니다(localStorage). 다른 기기에는 보이지 않습니다.</li>
+      <li>우측 상단 <strong>기본값 초기화</strong>를 두 번 누르면 처음 상태로 돌아갑니다.</li>
     </ul>
     <div class="footer-meta">
-      <span>합동 비서실 · 샘플 시안 v1.0</span>
+      <span>개인 AI 작업실 v1.0</span>
       <span>마지막 저장: <span id="savedAt">–</span></span>
     </div>
   </div>
@@ -543,74 +555,91 @@
 (function () {
   "use strict";
 
-  var STORE_KEY = "joint-office-v1";
+  var STORE_KEY = "personal-ai-office-v1";
   var VERSION = 1;
+  var ASSIGNEES = ["봄날", "Claude", "Aside", "직접"];
 
   var DEFAULT_DATA = {
     version: VERSION,
-    notices: [
+    team: [
       {
-        id: "n1",
-        pinned: true,
-        title: "이번 주 공용 일정 확인 부탁드립니다",
-        body: "12월 첫째 주 일정표 초안을 공유 자료에 올렸습니다. 각 비서는 금요일 17시까지 담당 안건을 확인하고, 겹치는 일정은 이 보드에 남겨 주세요.",
-        author: "비서 봄날",
-        updated: "오늘 08:40"
-      },
-      {
-        id: "n2",
-        pinned: false,
-        title: "주간 회의는 수요일 10시로 고정",
-        body: "이번 달부터 주간 회의는 수요일 오전 10시, 30분 진행입니다. 회의록은 공유 자료의 회의록 보드에 정리합니다.",
-        author: "비서 한결",
-        updated: "어제 16:10"
-      }
-    ],
-    members: [
-      {
-        id: "m1",
-        name: "정민재",
-        secretary: "봄날",
-        initial: "정",
+        id: "bomnal",
+        name: "봄날",
+        tag: "피클",
+        initial: "봄",
         tone: "a",
+        role: "일정 · CRM · 전화 대행",
+        roles: ["일정 관리", "노션 CRM 점검", "약관·실무 리서치", "전화 대행", "스레드 운영"],
         status: "doing",
-        focus: "12월 상담 일정표 초안 정리",
-        memo: "오전에는 대외 연락, 오후에는 자료 검토 위주로 움직입니다. 급한 건은 메모로 남겨 주세요."
+        focus: "특약 원문 DB 정리 마무리 · 주간 일정 점검",
+        memo: "아침 브리핑과 저녁 정리는 봄날이 맡습니다. 급한 일은 작업 보드에 올려 두면 먼저 확인합니다."
       },
       {
-        id: "m2",
-        name: "김민수",
-        secretary: "한결",
-        initial: "김",
+        id: "claude",
+        name: "Claude",
+        tag: "분석",
+        initial: "C",
         tone: "b",
+        role: "약관 정밀 분석 · 문서 작성",
+        roles: ["대용량 약관 PDF 정밀 분석", "노션 구조 설계", "문서·보고서 작성"],
         status: "todo",
-        focus: "신규 상담 양식 3종 검토",
-        memo: "이번 주는 양식 검토가 우선입니다. 검토 의견은 해당 안건 카드에 바로 적겠습니다."
+        focus: "특약별 지급 조건 표 정리 요청서 준비",
+        memo: "긴 약관은 PDF로 넘기면 표와 원문 페이지 인용까지 뽑아 줍니다. 판독이 애매한 조항은 '확인 필요'로 남깁니다."
       },
       {
-        id: "m3",
-        name: "이서연",
-        secretary: "다온",
-        initial: "이",
+        id: "aside",
+        name: "Aside",
+        tag: "어사이드",
+        initial: "A",
         tone: "c",
-        status: "done",
-        focus: "공유 폴더 권한 정리 완료",
-        memo: "권한 정리는 마쳤습니다. 새로 합류하시는 분은 링크함의 안내 문서를 먼저 봐 주세요."
+        role: "PC 브라우저 PDF 수집 · 웹 자동화",
+        roles: ["PC 브라우저 약관 PDF 수집", "공시실·웹 자동화"],
+        status: "todo",
+        focus: "다음 상품 약관·사업방법서 수집 대기",
+        memo: "공시실 직링크가 막히면 파일명 목록으로 받아 두게 합니다. 로그인·결제 화면은 건드리지 않습니다."
       }
     ],
     tasks: [
-      { id: "t1", title: "12월 공용 일정표 초안 정리", assignee: "봄날", due: "2026-12-01", priority: "높음", status: "doing" },
-      { id: "t2", title: "신규 상담 양식 3종 검토", assignee: "한결", due: "2026-11-29", priority: "보통", status: "todo" },
-      { id: "t3", title: "공유 폴더 권한 정리", assignee: "다온", due: "2026-11-30", priority: "보통", status: "todo" },
-      { id: "t4", title: "주간 회의록 공유", assignee: "공통", due: "2026-11-28", priority: "낮음", status: "done" },
-      { id: "t5", title: "연말 인사 문구 초안 확정", assignee: "봄날", due: "2026-12-05", priority: "낮음", status: "todo" },
-      { id: "t6", title: "상담 자료 링크 정리", assignee: "다온", due: "2026-11-27", priority: "보통", status: "done" }
+      { id: "t1", title: "특약 원문 DB 정리", assignee: "봄날", due: "2026-12-02", priority: "높음", status: "doing" },
+      { id: "t2", title: "스레드 @ins.bomnal 콘텐츠 업로드", assignee: "봄날", due: "2026-12-01", priority: "보통", status: "todo" },
+      { id: "t3", title: "CRM 시스템 Ver 1.0 주간 점검", assignee: "봄날", due: "2026-12-04", priority: "보통", status: "todo" },
+      { id: "t4", title: "어사이드 약관 PDF 수집", assignee: "Aside", due: "2026-12-03", priority: "보통", status: "todo" },
+      { id: "t5", title: "대용량 약관 PDF 정밀 분석", assignee: "Claude", due: "", priority: "낮음", status: "done" }
     ],
     links: [
-      { id: "l1", title: "공용 일정표", desc: "이번 달 전체 일정 (예시)", url: "https://example.com/joint-office/schedule", tag: "Sheets", icon: "📅" },
-      { id: "l2", title: "상담 자료 공유 폴더", desc: "양식·약관 모음 (예시)", url: "https://example.com/joint-office/drive", tag: "Drive", icon: "📁" },
-      { id: "l3", title: "업무 매뉴얼 v1.2", desc: "인수인계·절차 안내 (예시)", url: "https://example.com/joint-office/manual", tag: "문서", icon: "📘" },
-      { id: "l4", title: "주간 회의록 보드", desc: "최근 8주 회의록 (예시)", url: "https://example.com/joint-office/minutes", tag: "보드", icon: "🗒️" }
+      { id: "l1", title: "스레드 @ins.bomnal", desc: "보험 콘텐츠 · 유입 채널", url: "https://www.threads.com/@ins.bomnal", tag: "스레드", icon: "🧵" },
+      { id: "l2", title: "무료 보장분석 상담 신청", desc: "탈리 신청 폼", url: "https://tally.so/r/RWPYE9", tag: "폼", icon: "📝" },
+      { id: "l3", title: "보험금 청구 의뢰", desc: "탈리 접수 폼", url: "https://tally.so/r/OQG8zY", tag: "폼", icon: "📋" },
+      { id: "l4", title: "Notion", desc: "고객관리 · CRM 시스템", url: "https://www.notion.so", tag: "노션", icon: "🗂️" },
+      { id: "l5", title: "OneDrive", desc: "약관 · 보장분석 자료", url: "https://onedrive.live.com", tag: "원드라이브", icon: "☁️" },
+      { id: "l6", title: "Claude", desc: "약관 분석 · 문서 작성", url: "https://claude.ai", tag: "AI", icon: "🤖" }
+    ],
+    prompts: [
+      {
+        id: "p1",
+        title: "약관 PDF 정밀 분석 요청 (Claude)",
+        body: "첨부한 보험 약관 PDF를 정밀 분석해 주세요.\n\n1) 대상 상품: [상품명]\n2) 뽑아야 할 것: 특약별 지급 사유 / 지급 금액·한도 / 감액·면책 조건 / 청구 필요 서류\n3) 형식: 표로 정리하고 각 행에 원문 페이지 번호를 붙여 주세요.\n4) 판독이 애매하거나 조항이 충돌하면 지어내지 말고 '확인 필요'로 표시해 주세요."
+      },
+      {
+        id: "p2",
+        title: "공시실 약관 PDF 수집 (Aside)",
+        body: "브라우저에서 [보험사] 공식 홈페이지의 상품 공시실을 열고 아래 문서를 내려받아 주세요.\n\n- [상품명] 약관 / 사업방법서 / 상품요약서\n- 저장 이름: 상품명_문서명.pdf\n- 다운로드가 막히면 직링크와 파일명을 목록으로 정리해 주세요.\n- 로그인·결제·개인정보 입력 화면은 건드리지 마세요."
+      },
+      {
+        id: "p3",
+        title: "노션 DB 구조 설계 요청 (Claude)",
+        body: "노션에서 [DB 이름] 구조를 설계해 주세요.\n\n- 목적: [한 줄 설명]\n- 필요한 속성: 이름 / 분류 / 상태 / 날짜 / 연결 대상\n- 화면: 표 보기 + 상태별 보기 2개\n- 기존 DB와 연결할 관계가 있으면 관계 속성까지 제안해 주세요.\n- 연동으로 할 수 없는 작업(열 추가, 수식, 버튼, 행 삭제)은 먼저 알려 주세요."
+      },
+      {
+        id: "p4",
+        title: "전화 대행 준비 (봄날)",
+        body: "전화 대행 전에 아래 4가지를 정리해 주세요.\n\n1) 어디에 (기관·부서·연결 번호)\n2) 무슨 일로 (한 문장)\n3) 확인해야 할 항목 3개\n4) 안내가 다르면 받아 적을 대안\n\n통화 후에는 담당자 이름, 연결 결과, 다음 할 일을 요약해 주세요."
+      },
+      {
+        id: "p5",
+        title: "스레드 콘텐츠 초안 (봄날)",
+        body: "스레드(@ins.bomnal)에 올릴 글 초안을 3개 써 주세요.\n\n- 주제: [보험 실무 팁 / 고객이 자주 묻는 질문]\n- 길이: 300자 안팎, 첫 문장은 눈에 띄게\n- 과장하거나 단정하는 표현 없이, 실제로 확인 가능한 내용만\n- 마지막에 상담 신청 폼 링크를 넣을 자리 표시"
+      }
     ]
   };
 
@@ -627,8 +656,8 @@
       if (!raw) return clone(DEFAULT_DATA);
       var parsed = JSON.parse(raw);
       if (!parsed || parsed.version !== VERSION) return clone(DEFAULT_DATA);
-      if (!Array.isArray(parsed.notices) || !Array.isArray(parsed.members) ||
-          !Array.isArray(parsed.tasks) || !Array.isArray(parsed.links)) {
+      if (!Array.isArray(parsed.team) || !Array.isArray(parsed.tasks) ||
+          !Array.isArray(parsed.links) || !Array.isArray(parsed.prompts)) {
         return clone(DEFAULT_DATA);
       }
       lastSaved = parsed.savedAt || null;
@@ -681,10 +710,13 @@
   }
 
   function statusLabel(s) {
-    return s === "done" ? "완료" : s === "doing" ? "진행 중" : "대기";
+    return s === "done" ? "완료" : s === "doing" ? "진행중" : "대기";
   }
   function statusClass(s) {
     return s === "done" ? "s-done" : s === "doing" ? "s-doing" : "s-todo";
+  }
+  function nextStatus(s) {
+    return s === "todo" ? "doing" : s === "doing" ? "done" : "todo";
   }
   function formatDue(iso) {
     if (!iso) return "";
@@ -699,107 +731,96 @@
     return iso < t;
   }
 
-  /* ── 1) notices ── */
-  function renderNotices() {
-    var list = $("noticeList");
-    list.innerHTML = state.notices.map(function (n, i) {
-      return "" +
-        '<article class="card notice' + (n.pinned ? " pinned" : "") + '" data-notice="' + esc(n.id) + '">' +
-          '<div class="notice-top">' +
-            (n.pinned ? '<span class="tag pin">📌 고정 공지</span>' : '<span class="tag">공지</span>') +
-            '<span class="notice-meta">' + esc(n.author) + " · " + esc(n.updated) + "</span>" +
-          "</div>" +
-          '<h3 class="notice-title">' + esc(n.title) + "</h3>" +
-          '<p class="notice-body">' + esc(n.body) + "</p>" +
-          '<div class="notice-actions">' +
-            '<button class="btn btn-sm" type="button" data-act="edit-notice">편집</button>' +
-            (i === 0 ? "" : '<button class="btn btn-sm btn-danger" type="button" data-act="del-notice">삭제</button>') +
-          "</div>" +
-          '<div class="notice-actions edit-actions" hidden>' +
-            '<button class="btn btn-primary btn-sm" type="button" data-act="save-notice">저장</button>' +
-            '<button class="btn btn-sm" type="button" data-act="cancel-notice">취소</button>' +
-          "</div>" +
-        "</article>";
-    }).join("");
-  }
-
-  function startEditNotice(card) {
-    var n = state.notices.find(function (x) { return x.id === card.dataset.notice; });
-    if (!n) return;
-    var h = card.querySelector(".notice-title");
-    var p = card.querySelector(".notice-body");
-    h.dataset.original = n.title;
-    p.dataset.original = n.body;
-    h.setAttribute("contenteditable", "true");
-    p.setAttribute("contenteditable", "true");
-    card.classList.add("editing");
-    card.querySelector("[data-act='edit-notice']").hidden = true;
-    var del = card.querySelector("[data-act='del-notice']");
-    if (del) del.hidden = true;
-    card.querySelector(".edit-actions").hidden = false;
-    h.focus();
-    var range = document.createRange();
-    range.selectNodeContents(h);
-    range.collapse(false);
-    var sel = window.getSelection();
-    sel.removeAllRanges();
-    sel.addRange(range);
-  }
-
-  function stopEditNotice(card, commit) {
-    var n = state.notices.find(function (x) { return x.id === card.dataset.notice; });
-    if (!n) return;
-    var h = card.querySelector(".notice-title");
-    var p = card.querySelector(".notice-body");
-    if (commit) {
-      var title = h.textContent.trim();
-      var body = p.textContent.trim();
-      if (!title || !body) {
-        toast("제목과 내용을 모두 적어 주세요.");
-        return;
-      }
-      n.title = title.slice(0, 80);
-      n.body = body.slice(0, 400);
-      n.updated = "방금 수정";
-      save();
-      toast("공지를 수정했습니다.");
+  function copyText(text, okMsg) {
+    function done() { toast(okMsg); }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done, function () { legacyCopy(text, done); });
+      return;
     }
-    renderNotices();
+    legacyCopy(text, done);
+  }
+  function legacyCopy(text, done) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-1000px";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    if (ok) done();
+    else toast("복사가 막혔습니다. 내용을 길게 눌러 직접 복사해 주세요.");
   }
 
-  /* ── 2) members ── */
-  function renderMembers() {
-    $("memberList").innerHTML = state.members.map(function (m) {
+  /* ── 1) team ── */
+  function renderTeam() {
+    $("teamList").innerHTML = state.team.map(function (m) {
+      var open = state.tasks.filter(function (t) {
+        return t.assignee === m.name && t.status !== "done";
+      }).length;
       return "" +
-        '<article class="card member" data-member="' + esc(m.id) + '">' +
+        '<article class="card member" data-team="' + esc(m.id) + '">' +
           '<div class="member-top">' +
             '<div class="avatar ' + esc(m.tone) + '" aria-hidden="true">' + esc(m.initial) + "</div>" +
-            "<div>" +
-              '<p class="member-name">' + esc(m.name) + " 님</p>" +
-              '<p class="member-role">비서 ' + esc(m.secretary) + "</p>" +
+            '<div class="member-id">' +
+              '<p class="member-name">' + esc(m.name) +
+                (m.tag ? '<span class="tag">' + esc(m.tag) + "</span>" : "") +
+              "</p>" +
+              '<p class="member-role">' + esc(m.role) + "</p>" +
             "</div>" +
-            '<span class="status ' + statusClass(m.status) + '"><i></i>' + statusLabel(m.status) + "</span>" +
+            '<button class="status ' + statusClass(m.status) + '" type="button" data-act="cycle-team" ' +
+              'aria-label="' + esc(m.name) + ' 상태 변경, 현재 ' + statusLabel(m.status) + '" ' +
+              'title="눌러서 상태 변경">' +
+              "<i></i>" + statusLabel(m.status) +
+            "</button>" +
           "</div>" +
-          '<div class="member-focus"><span>지금 집중</span><strong>' + esc(m.focus) + "</strong></div>" +
-          '<div class="memo" contenteditable="true" role="textbox" aria-multiline="true" ' +
-              'data-placeholder="비서에게 남길 메모를 적어 주세요.">' + esc(m.memo) + "</div>" +
+          '<ul class="role-list">' +
+            m.roles.map(function (r) { return "<li>" + esc(r) + "</li>"; }).join("") +
+          "</ul>" +
+          '<div class="member-focus">' +
+            "<span>지금 집중</span>" +
+            '<div class="focus-edit" contenteditable="true" role="textbox" aria-label="' + esc(m.name) + ' 집중 업무" ' +
+              'data-placeholder="지금 집중하는 일을 적어 주세요.">' + esc(m.focus) + "</div>" +
+          "</div>" +
+          '<div class="memo" contenteditable="true" role="textbox" aria-multiline="true" aria-label="' + esc(m.name) + ' 메모" ' +
+            'data-placeholder="' + esc(m.name) + '에게 남길 메모를 적어 주세요.">' + esc(m.memo) + "</div>" +
           '<div class="member-foot">' +
-            '<span class="load">담당 안건 ' + state.tasks.filter(function (t) { return t.assignee === m.secretary && t.status !== "done"; }).length + "건 진행 중</span>" +
-            '<span class="load">' + esc(m.secretary) + " 비서</span>" +
+            '<span class="load">맡은 작업 ' + open + "건 진행 중</span>" +
+            '<span class="load">담당 · ' + esc(m.name) + "</span>" +
           "</div>" +
         "</article>";
     }).join("");
 
-    Array.prototype.forEach.call(document.querySelectorAll(".memo"), function (el) {
+    Array.prototype.forEach.call(document.querySelectorAll(".focus-edit"), function (el) {
       el.addEventListener("blur", function () {
-        var card = el.closest("[data-member]");
-        var m = state.members.find(function (x) { return x.id === card.dataset.member; });
+        var card = el.closest("[data-team]");
+        var m = teamById(card.dataset.team);
         if (!m) return;
-        var val = el.textContent.trim().slice(0, 200);
+        var val = el.textContent.trim().slice(0, 120);
+        el.textContent = val;
+        if (val === m.focus) return;
+        m.focus = val;
+        save();
+        toast(m.name + " 집중 업무를 저장했습니다.");
+      });
+      el.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") { e.preventDefault(); el.blur(); }
+      });
+    });
+
+    Array.prototype.forEach.call(document.querySelectorAll(".member .memo"), function (el) {
+      el.addEventListener("blur", function () {
+        var card = el.closest("[data-team]");
+        var m = teamById(card.dataset.team);
+        if (!m) return;
+        var val = el.textContent.trim().slice(0, 300);
         if (val === m.memo) return;
         m.memo = val;
         save();
-        toast(m.secretary + " 비서 메모를 저장했습니다.");
+        toast(m.name + " 메모를 저장했습니다.");
       });
       el.addEventListener("keydown", function (e) {
         if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) { e.preventDefault(); el.blur(); }
@@ -807,26 +828,18 @@
     });
   }
 
-  /* ── 3) tasks ── */
-  function populateAssigneeSelects() {
-    var opts = state.members.map(function (m) { return m.secretary; }).concat(["공통"]);
-    var formSel = $("taskAssignee");
-    var filterSel = $("assigneeFilter");
-    var keepForm = formSel.value;
-    var keepFilter = ui.assignee;
+  function teamById(id) {
+    return state.team.find(function (x) { return x.id === id; });
+  }
 
-    formSel.innerHTML = opts.map(function (o) { return '<option value="' + esc(o) + '">' + esc(o) + "</option>"; }).join("");
-    filterSel.innerHTML = ['<option value="all">담당 · 전체</option>'].concat(
-      opts.map(function (o) { return '<option value="' + esc(o) + '">담당 · ' + esc(o) + "</option>"; })
-    ).join("");
-
-    if (opts.indexOf(keepForm) >= 0) formSel.value = keepForm;
-    if (keepFilter === "all" || opts.indexOf(keepFilter) >= 0) {
-      filterSel.value = keepFilter;
-    } else {
-      ui.assignee = "all";
-      filterSel.value = "all";
-    }
+  /* ── 2) tasks ── */
+  function populateAssigneeSelect() {
+    var sel = $("taskAssignee");
+    var keep = sel.value;
+    sel.innerHTML = ASSIGNEES.map(function (o) {
+      return '<option value="' + esc(o) + '">' + esc(o) + "</option>";
+    }).join("");
+    if (ASSIGNEES.indexOf(keep) >= 0) sel.value = keep;
   }
 
   function filteredTasks() {
@@ -838,17 +851,24 @@
   }
 
   function renderTasks() {
-    var counts = { all: state.tasks.length, todo: 0, doing: 0, done: 0 };
-    state.tasks.forEach(function (t) { counts[t.status] = (counts[t.status] || 0) + 1; });
-    Array.prototype.forEach.call(document.querySelectorAll("[data-cnt]"), function (el) {
-      el.textContent = counts[el.dataset.cnt] || 0;
+    var scounts = { all: state.tasks.length, todo: 0, doing: 0, done: 0 };
+    var acounts = { all: state.tasks.length };
+    state.tasks.forEach(function (t) {
+      scounts[t.status] = (scounts[t.status] || 0) + 1;
+      acounts[t.assignee] = (acounts[t.assignee] || 0) + 1;
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-scnt]"), function (el) {
+      el.textContent = scounts[el.dataset.scnt] || 0;
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-acnt]"), function (el) {
+      el.textContent = acounts[el.dataset.acnt] || 0;
     });
 
     var list = filteredTasks();
     var host = $("taskList");
 
     if (!list.length) {
-      host.innerHTML = '<div class="empty">조건에 맞는 안건이 없습니다. 위의 <strong>+ 새 안건/할 일 추가</strong>로 등록해 보세요.</div>';
+      host.innerHTML = '<div class="empty">조건에 맞는 작업이 없습니다. <strong>+ 새 작업</strong>으로 등록해 보세요.</div>';
       renderStats();
       return;
     }
@@ -877,7 +897,7 @@
               '<span class="who">' + esc(t.assignee) + "</span>" +
               (t.due ? '<span class="due' + (late ? " late" : "") + '">' + esc(formatDue(t.due)) + (late ? " · 지남" : "") + "</span>" : "") +
               '<span class="prio ' + prioCls + '">' + esc(t.priority) + "</span>" +
-              '<span class="load" style="font-size:11.5px;color:var(--text-3)">' + statusLabel(t.status) + "</span>" +
+              '<span class="task-state">' + statusLabel(t.status) + "</span>" +
             "</div>" +
           "</div>" +
           '<div class="task-right">' +
@@ -890,15 +910,11 @@
     renderStats();
   }
 
-  function advanceStatus(s) {
-    return s === "todo" ? "doing" : s === "doing" ? "done" : "todo";
-  }
-
-  /* ── 4) links ── */
+  /* ── 3) links ── */
   function renderLinks() {
     var host = $("linkList");
     if (!state.links.length) {
-      host.innerHTML = '<div class="card empty" style="grid-column:1/-1">공유 자료가 없습니다. <strong>+ 링크 추가</strong>로 등록해 보세요.</div>';
+      host.innerHTML = '<div class="card empty" style="grid-column:1/-1">링크가 없습니다. <strong>+ 링크 추가</strong>로 등록해 보세요.</div>';
       return;
     }
     host.innerHTML = state.links.map(function (l) {
@@ -916,23 +932,48 @@
     }).join("");
   }
 
+  /* ── 4) prompts ── */
+  function renderPrompts() {
+    var host = $("promptList");
+    if (!state.prompts.length) {
+      host.innerHTML = '<div class="card empty" style="grid-column:1/-1">저장된 지시문이 없습니다. <strong>+ 지시문 추가</strong>로 등록해 보세요.</div>';
+      renderStats();
+      return;
+    }
+    host.innerHTML = state.prompts.map(function (p) {
+      return "" +
+        '<article class="card prompt-card" data-prompt="' + esc(p.id) + '">' +
+          '<div class="prompt-head">' +
+            '<h3 class="prompt-title">' + esc(p.title) + "</h3>" +
+          "</div>" +
+          '<p class="prompt-body">' + esc(p.body) + "</p>" +
+          '<div class="prompt-foot">' +
+            '<button class="btn btn-sm btn-primary" type="button" data-act="copy-prompt">복사</button>' +
+            '<button class="btn btn-sm btn-danger" type="button" data-act="del-prompt">삭제</button>' +
+          "</div>" +
+        "</article>";
+    }).join("");
+    renderStats();
+  }
+
   /* ── stats ── */
   function renderStats() {
     var open = state.tasks.filter(function (t) { return t.status !== "done"; }).length;
+    var doing = state.tasks.filter(function (t) { return t.status === "doing"; }).length;
     var done = state.tasks.filter(function (t) { return t.status === "done"; }).length;
     $("statOpen").innerHTML = open + "<small>건</small>";
+    $("statDoing").innerHTML = doing + "<small>건</small>";
     $("statDone").innerHTML = done + "<small>건</small>";
-    $("statMembers").innerHTML = state.members.length + "<small>명</small>";
-    $("statLinks").innerHTML = state.links.length + "<small>개</small>";
+    $("statPrompts").innerHTML = state.prompts.length + "<small>개</small>";
   }
 
   /* ── render all ── */
   function renderAll() {
-    populateAssigneeSelects();
-    renderNotices();
-    renderMembers();
+    populateAssigneeSelect();
+    renderTeam();
     renderTasks();
     renderLinks();
+    renderPrompts();
     renderStats();
     renderSavedAt();
   }
@@ -940,19 +981,19 @@
   /* ── events ── */
   document.addEventListener("click", function (e) {
     var actEl = e.target.closest("[data-act]");
-    var card, t, n;
+    var card, t, m, p;
 
     if (actEl) {
       var act = actEl.dataset.act;
 
-      if (act === "edit-notice") { startEditNotice(actEl.closest(".notice")); return; }
-      if (act === "save-notice") { stopEditNotice(actEl.closest(".notice"), true); return; }
-      if (act === "cancel-notice") { stopEditNotice(actEl.closest(".notice"), false); return; }
-      if (act === "del-notice") {
-        card = actEl.closest(".notice");
-        state.notices = state.notices.filter(function (x) { return x.id !== card.dataset.notice; });
-        save(); renderNotices(); renderStats();
-        toast("공지를 삭제했습니다.");
+      if (act === "cycle-team") {
+        card = actEl.closest("[data-team]");
+        m = teamById(card.dataset.team);
+        if (!m) return;
+        m.status = nextStatus(m.status);
+        save();
+        renderTeam();
+        toast(m.name + " 상태를 ‘" + statusLabel(m.status) + "’(으)로 바꿨습니다.");
         return;
       }
       if (act === "toggle-task") {
@@ -960,78 +1001,67 @@
         t = state.tasks.find(function (x) { return x.id === card.dataset.task; });
         if (!t) return;
         t.status = t.status === "done" ? "todo" : "done";
-        save(); renderTasks();
-        if (t.status === "done") toast("완료로 표시했습니다."); else toast("다시 진행할 일로 옮겼습니다.");
+        save(); renderTasks(); renderTeam();
+        if (t.status === "done") toast("완료로 표시했습니다."); else toast("다시 대기로 옮겼습니다.");
         return;
       }
       if (act === "advance-task") {
         card = actEl.closest("[data-task]");
         t = state.tasks.find(function (x) { return x.id === card.dataset.task; });
         if (!t) return;
-        t.status = advanceStatus(t.status);
-        save(); renderTasks();
+        t.status = nextStatus(t.status);
+        save(); renderTasks(); renderTeam();
         toast("상태를 ‘" + statusLabel(t.status) + "’(으)로 바꿨습니다.");
         return;
       }
       if (act === "del-task") {
         card = actEl.closest("[data-task]");
         state.tasks = state.tasks.filter(function (x) { return x.id !== card.dataset.task; });
-        save(); renderTasks();
-        toast("할 일을 삭제했습니다.");
+        save(); renderTasks(); renderTeam();
+        toast("작업을 삭제했습니다.");
         return;
       }
       if (act === "del-link") {
         card = actEl.closest("[data-link]");
         state.links = state.links.filter(function (x) { return x.id !== card.dataset.link; });
-        save(); renderLinks(); renderStats();
+        save(); renderLinks();
         toast("링크를 삭제했습니다.");
+        return;
+      }
+      if (act === "copy-prompt") {
+        card = actEl.closest("[data-prompt]");
+        p = state.prompts.find(function (x) { return x.id === card.dataset.prompt; });
+        if (!p) return;
+        copyText(p.body, "지시문을 복사했습니다. 붙여넣기 위치로 이동하세요.");
+        return;
+      }
+      if (act === "del-prompt") {
+        card = actEl.closest("[data-prompt]");
+        state.prompts = state.prompts.filter(function (x) { return x.id !== card.dataset.prompt; });
+        save(); renderPrompts();
+        toast("지시문을 삭제했습니다.");
         return;
       }
     }
 
-    var chipBtn = e.target.closest("[data-status]");
-    if (chipBtn) {
-      ui.status = chipBtn.dataset.status;
-      Array.prototype.forEach.call(document.querySelectorAll("[data-status]"), function (b) {
-        b.setAttribute("aria-pressed", b === chipBtn ? "true" : "false");
+    var fStatus = e.target.closest("[data-fstatus]");
+    if (fStatus) {
+      ui.status = fStatus.dataset.fstatus;
+      Array.prototype.forEach.call(document.querySelectorAll("[data-fstatus]"), function (b) {
+        b.setAttribute("aria-pressed", b === fStatus ? "true" : "false");
+      });
+      renderTasks();
+      return;
+    }
+
+    var fAssignee = e.target.closest("[data-fassignee]");
+    if (fAssignee) {
+      ui.assignee = fAssignee.dataset.fassignee;
+      Array.prototype.forEach.call(document.querySelectorAll("[data-fassignee]"), function (b) {
+        b.setAttribute("aria-pressed", b === fAssignee ? "true" : "false");
       });
       renderTasks();
     }
-  });
-
-  $("assigneeFilter").addEventListener("change", function (e) {
-    ui.assignee = e.target.value;
-    renderTasks();
-  });
-
-  /* notice form */
-  $("noticeAddBtn").addEventListener("click", function () {
-    var f = $("noticeForm");
-    f.hidden = !f.hidden;
-    if (!f.hidden) $("noticeTitle").focus();
-  });
-  $("noticeCancel").addEventListener("click", function () {
-    $("noticeForm").reset();
-    $("noticeForm").hidden = true;
-  });
-  $("noticeForm").addEventListener("submit", function (e) {
-    e.preventDefault();
-    var title = $("noticeTitle").value.trim();
-    var body = $("noticeBody").value.trim();
-    if (!title || !body) return;
-    state.notices.push({
-      id: uid("n"),
-      pinned: false,
-      title: title.slice(0, 80),
-      body: body.slice(0, 400),
-      author: "공용 보드",
-      updated: "방금 등록"
-    });
-    save();
-    this.reset();
-    this.hidden = true;
-    renderNotices();
-    toast("공지를 등록했습니다.");
   });
 
   /* task form */
@@ -1058,10 +1088,10 @@
     });
     save();
     this.reset();
-    populateAssigneeSelects();
+    populateAssigneeSelect();
     this.hidden = true;
-    renderTasks();
-    toast("할 일을 등록했습니다.");
+    renderTasks(); renderTeam();
+    toast("작업을 등록했습니다.");
   });
 
   /* link form */
@@ -1095,8 +1125,34 @@
     this.reset();
     this.hidden = true;
     renderLinks();
-    renderStats();
     toast("링크를 추가했습니다.");
+  });
+
+  /* prompt form */
+  $("promptAddBtn").addEventListener("click", function () {
+    var f = $("promptForm");
+    f.hidden = !f.hidden;
+    if (!f.hidden) $("promptTitle").focus();
+  });
+  $("promptCancel").addEventListener("click", function () {
+    $("promptForm").reset();
+    $("promptForm").hidden = true;
+  });
+  $("promptForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var title = $("promptTitle").value.trim();
+    var body = $("promptBody").value.trim();
+    if (!title || !body) return;
+    state.prompts.push({
+      id: uid("p"),
+      title: title.slice(0, 60),
+      body: body.slice(0, 2000)
+    });
+    save();
+    this.reset();
+    this.hidden = true;
+    renderPrompts();
+    toast("지시문을 저장했습니다.");
   });
 
   /* reset (two-step) */
@@ -1110,7 +1166,7 @@
       clearTimeout(resetTimer);
       resetTimer = setTimeout(function () {
         resetArmed = false;
-        btn.textContent = "샘플 초기화";
+        btn.textContent = "기본값 초기화";
         btn.classList.remove("btn-danger");
       }, 4000);
       return;
@@ -1121,16 +1177,19 @@
     state = clone(DEFAULT_DATA);
     ui.status = "all";
     ui.assignee = "all";
-    Array.prototype.forEach.call(document.querySelectorAll("[data-status]"), function (b) {
-      b.setAttribute("aria-pressed", b.dataset.status === "all" ? "true" : "false");
+    Array.prototype.forEach.call(document.querySelectorAll("[data-fstatus]"), function (b) {
+      b.setAttribute("aria-pressed", b.dataset.fstatus === "all" ? "true" : "false");
     });
-    btn.textContent = "샘플 초기화";
+    Array.prototype.forEach.call(document.querySelectorAll("[data-fassignee]"), function (b) {
+      b.setAttribute("aria-pressed", b.dataset.fassignee === "all" ? "true" : "false");
+    });
+    btn.textContent = "기본값 초기화";
     btn.classList.remove("btn-danger");
-    $("noticeForm").hidden = true;
     $("taskForm").hidden = true;
     $("linkForm").hidden = true;
+    $("promptForm").hidden = true;
     renderAll();
-    toast("샘플 데이터로 되돌렸습니다.");
+    toast("처음 기본값으로 되돌렸습니다.");
   });
 
   renderAll();
