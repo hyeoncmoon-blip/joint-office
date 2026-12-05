@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0B1F3A" />
+  <title>실손 1~5세대·유병력자 비교 계산기</title>
+  
+  <style>
+    *, *::before, *::after { box-sizing: border-box; border-width: 0; border-style: solid; border-color: #e2e8f0; }
+    html { line-height: 1.5; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      font-family: Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #f3f7fb;
+      color: #0b1f3a;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    h1, h2, h3, p, fieldset, legend { margin: 0; padding: 0; }
+    button, input { font-family: inherit; font-size: 100%; color: inherit; margin: 0; }
+    button { background: transparent; cursor: pointer; }
+    .min-h-screen { min-height: 100vh; }
+    .flex { display: flex; }
+    .flex-col { flex-direction: column; }
+    .flex-1 { flex: 1 1 0%; }
+    .flex-wrap { flex-wrap: wrap; }
+    .items-end { align-items: flex-end; }
+    .items-center { align-items: center; }
+    .items-baseline { align-items: baseline; }
+    .justify-between { justify-content: space-between; }
+    .justify-end { justify-content: flex-end; }
+    .grid { display: grid; }
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .gap-2 { gap: 0.5rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-4 { gap: 1rem; }
+    .gap-5 { gap: 1.25rem; }
+    .space-y-1 > * + * { margin-top: 0.25rem; }
+    .space-y-2 > * + * { margin-top: 0.5rem; }
+    .space-y-3 > * + * { margin-top: 0.75rem; }
+    .space-y-4 > * + * { margin-top: 1rem; }
+    .block { display: block; }
+    .hidden { display: none; }
+    .relative { position: relative; }
+    .absolute { position: absolute; }
+    .right-4 { right: 1rem; }
+    .top-4 { top: 1rem; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .mt-1 { margin-top: 0.25rem; }
+    .mt-2 { margin-top: 0.5rem; }
+    .mt-3 { margin-top: 0.75rem; }
+    .mt-4 { margin-top: 1rem; }
+    .mt-5 { margin-top: 1.25rem; }
+    .mt-6 { margin-top: 1.5rem; }
+    .mt-auto { margin-top: auto; }
+    .mb-1 { margin-bottom: 0.25rem; }
+    .mb-4 { margin-bottom: 1rem; }
+    .p-4 { padding: 1rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+    .py-5 { padding-top: 1.25rem; padding-bottom: 1.25rem; }
+    .py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+    .pt-3 { padding-top: 0.75rem; }
+    .w-full { width: 100%; }
+    .h-3 { height: 0.75rem; }
+    .h-full { height: 100%; }
+    .max-w-3xl { max-width: 48rem; }
+    .max-w-\[1440px\] { max-width: 1440px; }
+    .overflow-hidden { overflow: hidden; }
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .rounded-full { border-radius: 9999px; }
+    .border { border-width: 1px; }
+    .border-t { border-top-width: 1px; }
+    .border-\[\#0B1F3A\] { border-color: #0B1F3A; }
+    .border-slate-100 { border-color: #f1f5f9; }
+    .border-slate-200 { border-color: #e2e8f0; }
+    .border-red-200 { border-color: #fecaca; }
+    .border-sky-200 { border-color: #bae6fd; }
+    .border-sky-400 { border-color: #38bdf8; }
+    .border-amber-200 { border-color: #fde68a; }
+    .bg-white { background-color: #ffffff; }
+    .bg-slate-50 { background-color: #f8fafc; }
+    .bg-slate-100 { background-color: #f1f5f9; }
+    .bg-red-50 { background-color: #fef2f2; }
+    .bg-sky-50 { background-color: #f0f9ff; }
+    .bg-sky-500 { background-color: #0ea5e9; }
+    .bg-amber-50 { background-color: #fffbeb; }
+    .bg-\[\#0B1F3A\] { background-color: #0B1F3A; }
+    .text-white { color: #ffffff; }
+    .text-\[\#0B1F3A\] { color: #0B1F3A; }
+    .text-\[\#14508A\] { color: #14508A; }
+    .text-slate-400 { color: #94a3b8; }
+    .text-slate-500 { color: #64748b; }
+    .text-slate-600 { color: #475569; }
+    .text-slate-700 { color: #334155; }
+    .text-red-800 { color: #991b1b; }
+    .text-sky-100\/90 { color: rgba(224, 242, 254, 0.9); }
+    .text-sky-200\/90 { color: rgba(186, 230, 253, 0.9); }
+    .text-sky-300 { color: #7dd3fc; }
+    .text-sky-600 { color: #0284c7; }
+    .text-sky-700 { color: #0369a1; }
+    .text-sky-800 { color: #075985; }
+    .text-sky-950 { color: #082f49; }
+    .text-amber-950 { color: #451a03; }
+    .text-\[11px\] { font-size: 11px; line-height: 1.3; }
+    .text-xs { font-size: 0.75rem; line-height: 1rem; }
+    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .text-base { font-size: 1rem; line-height: 1.5rem; }
+    .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+    .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+    .font-normal { font-weight: 400; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .leading-snug { line-height: 1.375; }
+    .leading-relaxed { line-height: 1.625; }
+    .tracking-tight { letter-spacing: -0.025em; }
+    .tracking-wide { letter-spacing: 0.025em; }
+    .uppercase { text-transform: uppercase; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .text-left { text-align: left; }
+    .text-center { text-align: center; }
+    .shadow-sm { box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05); }
+    .ring-2 { box-shadow: 0 0 0 2px rgba(186, 230, 253, 0.9); }
+    .outline-none { outline: 2px solid transparent; outline-offset: 2px; }
+    .cursor-pointer { cursor: pointer; }
+    input.border { border: 1px solid #e2e8f0; background: #fff; }
+    input:focus { border-color: #0ea5e9; box-shadow: 0 0 0 3px rgba(186, 230, 253, 0.7); }
+    .hover\:bg-slate-50:hover { background-color: #f8fafc; }
+    .hover\:bg-sky-50:hover { background-color: #f0f9ff; }
+    .hover\:bg-\[\#14508A\]:hover { background-color: #14508A; }
+
+    @media (min-width: 640px) {
+      .sm\:hidden { display: none; }
+      .sm\:p-6 { padding: 1.5rem; }
+      .sm\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .sm\:py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+      .sm\:text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+      .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 768px) {
+      .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1024px) {
+      .lg\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .lg\:grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1280px) {
+      .xl\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1536px) {
+      .\32 xl\:grid-cols-5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    .choice {
+      background: #fff;
+      color: #0b1f3a;
+      border: 1px solid #d3e0ec;
+    }
+    .choice[aria-pressed="true"] {
+      background: #0b1f3a;
+      color: #fff;
+      border-color: #0b1f3a;
+      box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.28);
+    }
+    .choice:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    summary:focus-visible {
+      outline: 2px solid #0284c7;
+      outline-offset: 2px;
+    }
+    .bar-fill { transition: width 0.35s ease; }
+    @media (prefers-reduced-motion: reduce) { .bar-fill { transition: none; } }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+  <header class="bg-[#0B1F3A] text-white">
+    <div class="mx-auto max-w-[1440px] px-4 py-6 sm:px-6 sm:py-8">
+      <p class="text-xs font-semibold tracking-wide text-sky-300">보험설계사 상담용 · 영수증 1건 기준</p>
+      <h1 class="mt-2 text-2xl font-bold leading-snug sm:text-3xl">실손 1~5세대·유병력자<br class="sm:hidden" /> 예상 수령액 비교 계산기</h1>
+      <p class="mt-3 max-w-3xl text-sm leading-relaxed text-sky-100/90">급여 본인부담금과 비급여를 넣으면 세대별 예상 수령액, 본인부담금, 적용 공제를 나란히 비교합니다. 통원·약국은 정액 공제와 비례 공제 중 큰 금액을 뺍니다.</p>
+    </div>
+  </header>
+
+  <main class="mx-auto w-full max-w-[1440px] flex-1 px-4 py-6 sm:px-6 sm:py-8">
+    <div id="check-banner" class="mb-4 hidden rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800" role="alert"></div>
+
+    <section class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <h2 class="text-lg font-bold">진료·영수증 입력</h2>
+        <button type="button" id="reset-btn" class="rounded-lg border border-slate-200 px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50">입력 초기화</button>
+      </div>
+
+      <fieldset class="mt-5">
+        <legend class="text-sm font-semibold text-slate-700">1. 진료 구분</legend>
+        <div class="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-5" role="radiogroup" aria-label="진료 구분">
+          <button type="button" class="choice rounded-xl px-3 py-3 text-left text-sm font-medium" data-group="visit" data-value="inpatient">입원</button>
+          <button type="button" class="choice rounded-xl px-3 py-3 text-left text-sm font-medium" data-group="visit" data-value="clinic" aria-pressed="true">통원(의원)</button>
+          <button type="button" class="choice rounded-xl px-3 py-3 text-left text-sm font-medium" data-group="visit" data-value="hospital">통원(병원)</button>
+          <button type="button" class="choice rounded-xl px-3 py-3 text-left text-sm font-medium" data-group="visit" data-value="tertiary">통원(상급·종합병원)</button>
+          <button type="button" class="choice rounded-xl px-3 py-3 text-left text-sm font-medium" data-group="visit" data-value="pharmacy">약국(처방조제)</button>
+        </div>
+      </fieldset>
+
+      <div class="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-2">
+        <fieldset>
+          <legend class="text-sm font-semibold text-slate-700">2. 중증 여부 <span class="font-normal text-slate-500">(5세대 판정)</span></legend>
+          <div class="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2" role="radiogroup" aria-label="중증 여부">
+            <button type="button" class="choice rounded-xl px-3 py-3 text-left text-sm font-medium" data-group="severity" data-value="mild" aria-pressed="true">일반(비중증)</button>
+            <button type="button" class="choice rounded-xl px-3 py-3 text-left text-sm font-medium" data-group="severity" data-value="severe">중증질환(암·뇌·심장 등 산정특례)</button>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend class="text-sm font-semibold text-slate-700">3. 특약 비급여 여부 <span class="font-normal text-slate-500">(3세대·5세대 판정)</span></legend>
+          <div class="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2" role="radiogroup" aria-label="특약 비급여 여부">
+            <button type="button" class="choice rounded-xl px-3 py-3 text-left text-sm font-medium" data-group="special" data-value="general" aria-pressed="true">일반 비급여</button>
+            <button type="button" class="choice rounded-xl px-3 py-3 text-left text-sm font-medium" data-group="special" data-value="manual">도수·체외충격파·증식</button>
+            <button type="button" class="choice rounded-xl px-3 py-3 text-left text-sm font-medium" data-group="special" data-value="injection">비급여 주사</button>
+            <button type="button" class="choice rounded-xl px-3 py-3 text-left text-sm font-medium" data-group="special" data-value="mri">비급여 MRI</button>
+          </div>
+        </fieldset>
+      </div>
+
+      <p id="selection-hint" class="mt-4 rounded-xl bg-sky-50 px-4 py-3 text-sm leading-relaxed text-sky-950"></p>
+
+      <fieldset class="mt-5">
+        <legend class="text-sm font-semibold text-slate-700">4. 영수증 금액</legend>
+        <p class="mt-1 text-xs leading-relaxed text-slate-500">공단부담금은 넣지 않습니다. 영수증의 급여 본인부담금과 비급여 전액을 각각 입력하세요.</p>
+        <div class="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <label class="block">
+            <span class="text-sm font-medium text-slate-700">급여 본인부담금 (원)</span>
+            <input id="covered" inputmode="numeric" autocomplete="off" placeholder="예: 20,000" class="mt-1 w-full rounded-xl border border-slate-200 px-4 py-3 text-base tabular-nums outline-none ring-sky-200 focus:border-sky-500 focus:ring-2" />
+          </label>
+          <label class="block">
+            <span class="text-sm font-medium text-slate-700">비급여 금액 (원)</span>
+            <input id="noncovered" inputmode="numeric" autocomplete="off" placeholder="예: 150,000" class="mt-1 w-full rounded-xl border border-slate-200 px-4 py-3 text-base tabular-nums outline-none ring-sky-200 focus:border-sky-500 focus:ring-2" />
+          </label>
+        </div>
+      </fieldset>
+
+      <p id="quick-result" class="mt-4 text-sm font-medium text-[#14508A]"></p>
+    </section>
+
+    <section class="mt-6" aria-live="polite">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-bold">비교 결과</h2>
+          <p id="summary" class="mt-1 text-sm leading-relaxed text-slate-600"></p>
+        </div>
+        <div class="flex items-center gap-3">
+          <p id="copy-status" class="text-sm font-medium text-sky-700" role="status"></p>
+          <button type="button" data-copy class="rounded-xl bg-[#0B1F3A] px-4 py-3 text-sm font-semibold text-white hover:bg-[#14508A]">결과 문구 복사</button>
+        </div>
+      </div>
+
+      <div class="mt-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <h3 class="font-bold">예상 수령액 막대 비교</h3>
+          <p class="text-xs text-slate-500">수령액이 큰 순서 · 막대는 최고액 대비</p>
+        </div>
+        <div id="chart" class="mt-4 space-y-4"></div>
+      </div>
+
+      <h3 class="mt-6 font-bold">세대별 카드</h3>
+      <div id="cards" class="mt-3 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-5"></div>
+
+      <div class="mt-4 flex justify-end">
+        <button type="button" data-copy class="rounded-xl border border-[#0B1F3A] px-4 py-3 text-sm font-semibold text-[#0B1F3A] hover:bg-sky-50">결과 문구 복사</button>
+      </div>
+    </section>
+
+    <details class="mt-6 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
+      <summary class="cursor-pointer text-sm font-bold">계산 기준 보기</summary>
+      <div class="mt-4 space-y-3 text-sm leading-relaxed text-slate-700">
+        <p><span class="font-semibold text-[#0B1F3A]">공통.</span> 예상 수령액 = 급여 본인부담금 + 비급여 − 공제액. 보장 제외 항목은 비급여 수령액을 0원으로 둡니다. 통원·약국은 정액과 비례 공제 중 큰 금액을 빼고, 그 금액이 대상보다 크면 수령액은 0원입니다.</p>
+        <p><span class="font-semibold text-[#0B1F3A]">1세대 (구실손, ~2009.09).</span> 입원은 100%. 통원·약국은 5,000원 공제 후 100%.</p>
+        <p><span class="font-semibold text-[#0B1F3A]">2세대 (표준화 선택형, 2009.10~2017.03).</span> 입원은 급여·비급여 모두 90%(자기부담 10%). 통원·약국은 급여 10%+비급여 10%와 정액(의원 1만·병원 1만 5천·상급·종합 2만·약국 8천 원) 중 큰 금액 공제.</p>
+        <p><span class="font-semibold text-[#0B1F3A]">3세대 (착한실손, 2017.04~2021.06).</span> 일반 비급여는 2세대와 같습니다. 도수·체외충격파·증식, 비급여 주사, 비급여 MRI는 급여(기본형)와 비급여(특약)를 나눠 계산합니다. 특약 비급여는 2만 원과 30% 중 큰 금액을 공제합니다.</p>
+        <p><span class="font-semibold text-[#0B1F3A]">4세대 (2021.07~).</span> 급여는 20%와 통원 정액(의원·병원·약국 1만 원, 상급·종합 2만 원) 중 큰 금액. 입원 급여는 20%만 공제합니다. 통원·약국 비급여는 3만 원과 30% 중 큰 금액, 입원 비급여는 30%입니다. 할증은 반영하지 않고, 직전 1년 비급여 수령 100만 원 미만(할증 없음)을 전제로 합니다.</p>
+        <p><span class="font-semibold text-[#0B1F3A]">5세대 (2026~).</span> 급여는 4세대와 같은 기준으로 계산합니다. 중증 비급여는 70%. 비중증 비급여는 50%이고 통원·약국은 5만 원과 50% 중 큰 금액입니다. 비중증의 도수·체외충격파·증식과 비급여 주사는 보장 제외입니다. 상급·종합병원 중증 입원의 연 본인부담 상한 500만 원은 안내만 하며, 누적이 없어 수령액에 넣지 않습니다.</p>
+        <p>1회 통원 한도, 연간 한도, 자기부담상한 누적, 4세대 비급여 할증 구간은 반영하지 않습니다.</p>
+      </div>
+    </details>
+  </main>
+
+  <footer class="mt-auto bg-[#0B1F3A] px-4 py-5 text-center sm:px-6">
+    <p class="text-sm font-semibold text-white">약관 가입 시기·특약 구성에 따라 실제 지급액과 다를 수 있습니다.</p>
+    <p class="mt-1 text-xs leading-relaxed text-sky-200/90">1회·연간 한도, 직전년도 비급여 실적 할증, 연간 본인부담 상한 누적은 이 계산에 반영하지 않았습니다.</p>
+  </footer>
+
+  <script>
+    const META = {
+      1: { id: 1, name: "1세대", tag: "구실손", period: "~2009.09" },
+      2: { id: 2, name: "2세대", tag: "표준화 · 선택형(90%)", period: "2009.10~2017.03" },
+      3: { id: 3, name: "3세대", tag: "착한실손", period: "2017.04~2021.06" },
+      4: { id: 4, name: "4세대", tag: "급여·비급여 분리", period: "2021.07~" },
+      5: { id: 5, name: "5세대", tag: "중증·비중증 비급여", period: "2026~" },
+      6: { id: 6, name: "유병력자 실손", tag: "간편고지 · 약국/3대 비급여 제외", period: "2018.04~" },
+    };
+
+    const VISIT = {
+      inpatient: { label: "입원", outpatient: false },
+      clinic: { label: "통원(의원)", outpatient: true, flat2: 10000, flat4: 10000 },
+      hospital: { label: "통원(병원)", outpatient: true, flat2: 15000, flat4: 10000 },
+      tertiary: { label: "통원(상급·종합병원)", outpatient: true, flat2: 20000, flat4: 20000 },
+      pharmacy: { label: "약국(처방조제)", outpatient: true, flat2: 8000, flat4: 10000 },
+    };
+
+    const SEVERITY = {
+      mild: "일반(비중증)",
+      severe: "중증질환(암·뇌·심장 등 산정특례)",
+    };
+
+    const SPECIAL = {
+      general: "일반 비급여",
+      manual: "도수·체외충격파·증식",
+      injection: "비급여 주사",
+      mri: "비급여 MRI",
+    };
+
+    function won(n) {
+      return Math.round(n).toLocaleString("ko-KR") + "원";
+    }
+
+    function part(amount, percent) {
+      return Math.round((amount * percent) / 100);
+    }
+
+    function takeDeduct(total, flat, proportional) {
+      if (total <= 0) return { deduct: 0, payout: 0, mode: "none" };
+      let mode = "rate";
+      if (flat > proportional) mode = "flat";
+      else if (flat === proportional) mode = "same";
+      const deduct = Math.min(total, Math.max(flat, proportional));
+      return { deduct, payout: total - deduct, mode };
+    }
+
+    function rateBits(covered, noncovered, cRate, nRate) {
+      const c = part(covered, cRate);
+      const n = part(noncovered, nRate);
+      const bits = [];
+      if (covered > 0) bits.push("급여 " + cRate + "% " + won(c));
+      if (noncovered > 0) bits.push("비급여 " + nRate + "% " + won(n));
+      if (!bits.length) bits.push("급여 " + cRate + "% · 비급여 " + nRate + "%");
+      return { c, n, sum: c + n, text: bits.join(" + ") };
+    }
+
+    function isOutpatient(visit) {
+      return VISIT[visit].outpatient;
+    }
+
+    function isSpecial(special) {
+      return special === "manual" || special === "injection" || special === "mri";
+    }
+
+    function isExcluded(state) {
+      return state.severity === "mild" && (state.special === "manual" || state.special === "injection");
+    }
+
+    function pack(id, total, payout, lines, detail, badges) {
+      const safePayout = Math.max(0, Math.min(total, payout));
+      return Object.assign({}, META[id], {
+        payout: safePayout,
+        selfPay: total - safePayout,
+        lines: lines,
+        detail: detail,
+        badges: badges || [],
+      });
+    }
+
+    function combinedBasis(label, flat, rates, taken, total) {
+      if (total <= 0) {
+        return label + ": 정액 " + won(flat) + "과 비례 공제(" + rates.text + ") 중 큰 금액";
+      }
+      if (taken.mode === "flat" && taken.deduct < flat) {
+        return label + ": 정액 " + won(flat) + "이 대상 " + won(total) + "보다 커 전액 본인부담";
+      }
+      if (taken.mode === "flat") {
+        return label + ": 정액 " + won(flat) + " 공제. 비례 공제 " + won(rates.sum) + "(" + rates.text + ")보다 큼";
+      }
+      if (taken.mode === "same") {
+        return label + ": 정액 " + won(flat) + "과 비례 공제 " + won(rates.sum) + "(" + rates.text + ")가 같아 그 금액을 공제";
+      }
+      return label + ": 비례 공제 " + won(rates.sum) + "(" + rates.text + ") 적용. 정액 " + won(flat) + "보다 큼";
+    }
+
+    function singleBasis(prefix, amount, flat, patientPercent, taken) {
+      if (amount <= 0) return prefix + " 해당 금액 없음";
+      if (taken.mode === "flat" && taken.deduct < flat) {
+        return prefix + " 정액 " + won(flat) + "이 대상보다 커 전액 본인부담";
+      }
+      if (taken.mode === "flat") {
+        return prefix + " 정액 " + won(flat) + " 공제 (" + patientPercent + "% " + won(taken.proportional) + "보다 큼), 지급 " + won(taken.payout);
+      }
+      if (taken.mode === "same" && flat > 0) {
+        return prefix + " 정액 " + won(flat) + "과 " + patientPercent + "%가 같아 " + won(taken.deduct) + " 공제, 지급 " + won(taken.payout);
+      }
+      if (flat > 0) {
+        return prefix + " " + patientPercent + "% " + won(taken.proportional) + " 공제 (정액 " + won(flat) + "보다 큼), 지급 " + won(taken.payout);
+      }
+      return prefix + " " + patientPercent + "%(" + won(taken.deduct) + ") 공제, 지급 " + won(taken.payout);
+    }
+
+    function deductCoveredGen4(state) {
+      const flat = isOutpatient(state.visit) ? VISIT[state.visit].flat4 : 0;
+      const proportional = part(state.covered, 20);
+      const taken = takeDeduct(state.covered, flat, proportional);
+      return Object.assign({ proportional: proportional, flat: flat }, taken);
+    }
+
+    function calc1(state) {
+      const total = state.covered + state.noncovered;
+      if (!isOutpatient(state.visit)) {
+        return pack(1, total, total, ["입원 100% 지급 (공제 없음)"], "급여·비급여 합산");
+      }
+      const deduct = Math.min(total, 5000);
+      const line = total > 0 && total <= 5000
+        ? "통원·약국 정액 5,000원이 대상 금액 이상이라 전액 본인부담"
+        : "통원·약국 5,000원 공제 후 100% 지급";
+      return pack(1, total, total - deduct, [line], "급여·비급여 합산 후 정액 공제");
+    }
+
+    function calc2(state) {
+      const total = state.covered + state.noncovered;
+      const rates = rateBits(state.covered, state.noncovered, 10, 10);
+      if (!isOutpatient(state.visit)) {
+        const payout = (state.covered - rates.c) + (state.noncovered - rates.n);
+        return pack(
+          2,
+          total,
+          payout,
+          ["입원: 급여 90% · 비급여 90% (자기부담 10%)"],
+          "급여 " + won(state.covered - rates.c) + " + 비급여 " + won(state.noncovered - rates.n)
+        );
+      }
+      const flat = VISIT[state.visit].flat2;
+      const taken = takeDeduct(total, flat, rates.sum);
+      return pack(
+        2,
+        total,
+        taken.payout,
+        [combinedBasis(VISIT[state.visit].label, flat, rates, taken, total)],
+        "급여 90% · 비급여 90%와 정액 중 큰 공제"
+      );
+    }
+
+    function calc3(state) {
+      if (!isSpecial(state.special)) {
+        const total = state.covered + state.noncovered;
+        const rates = rateBits(state.covered, state.noncovered, 10, 20);
+        if (!isOutpatient(state.visit)) {
+          const payout = (state.covered - rates.c) + (state.noncovered - rates.n);
+          return pack(
+            3,
+            total,
+            payout,
+            ["입원: 급여 90% · 비급여 80% (정액 공제 없음)"],
+            "급여 " + won(state.covered - rates.c) + " + 비급여 " + won(state.noncovered - rates.n)
+          );
+        }
+        const flat = VISIT[state.visit].flat2;
+        const taken = takeDeduct(total, flat, rates.sum);
+        return pack(
+          3,
+          total,
+          taken.payout,
+          [combinedBasis(VISIT[state.visit].label, flat, rates, taken, total)],
+          "급여 90% · 비급여 80%와 정액 중 큰 공제"
+        );
+      }
+      const total = state.covered + state.noncovered;
+      const flat = isOutpatient(state.visit) ? VISIT[state.visit].flat2 : 0;
+      const coveredProp = part(state.covered, 10);
+      const coveredTake = Object.assign({ proportional: coveredProp }, takeDeduct(state.covered, flat, coveredProp));
+      const nonProp = part(state.noncovered, 30);
+      const nonTake = Object.assign({ proportional: nonProp }, takeDeduct(state.noncovered, 20000, nonProp));
+      const visitWord = isOutpatient(state.visit) ? VISIT[state.visit].label : "입원";
+      return pack(
+        3,
+        total,
+        coveredTake.payout + nonTake.payout,
+        [
+          "3대 비급여 특약(" + SPECIAL[state.special] + ")은 급여와 분리",
+          singleBasis(visitWord + " 급여 기본형", state.covered, flat, 10, coveredTake),
+          singleBasis("특약 비급여", state.noncovered, 20000, 30, nonTake),
+        ],
+        "급여 " + won(coveredTake.payout) + " + 비급여 " + won(nonTake.payout),
+        [{ tone: "info", text: "3대 비급여 특약 · 2만 원과 30% 중 큰 금액" }]
+      );
+    }
+
+    function calc4(state) {
+      const total = state.covered + state.noncovered;
+      const coveredTake = deductCoveredGen4(state);
+      const nonFlat = isOutpatient(state.visit) ? 30000 : 0;
+      const nonProp = part(state.noncovered, 30);
+      const nonTake = Object.assign({ proportional: nonProp }, takeDeduct(state.noncovered, nonFlat, nonProp));
+      const coveredPrefix = isOutpatient(state.visit) ? VISIT[state.visit].label + " 급여" : "입원 급여";
+      const nonPrefix = isOutpatient(state.visit) ? "통원·약국 비급여" : "입원 비급여";
+      return pack(
+        4,
+        total,
+        coveredTake.payout + nonTake.payout,
+        [
+          singleBasis(coveredPrefix, state.covered, coveredTake.flat, 20, coveredTake),
+          singleBasis(nonPrefix, state.noncovered, nonFlat, 30, nonTake),
+        ],
+        "급여 " + won(coveredTake.payout) + " + 비급여 " + won(nonTake.payout),
+        [{ tone: "info", text: "직전 1년 비급여 수령 100만 원 미만 시 할증 없음" }]
+      );
+    }
+
+    function calc5(state) {
+      const total = state.covered + state.noncovered;
+      const coveredTake = deductCoveredGen4(state);
+      const badges = [];
+      let nonPayout = 0;
+      let nonLine = "";
+
+      if (isExcluded(state)) {
+        nonPayout = 0;
+        nonLine = state.noncovered > 0
+          ? "비중증 비급여 보장 제외(도수·체외충격파·증식, 비급여 주사) → 비급여 지급 0원"
+          : "비중증에서는 도수·체외충격파·증식, 비급여 주사를 보장하지 않습니다";
+        badges.push({ tone: "warn", text: "도수·체외충격파·비급여 주사 보장 제외" });
+      } else if (state.severity === "severe") {
+        const nonProp = part(state.noncovered, 30);
+        const nonTake = Object.assign({ proportional: nonProp }, takeDeduct(state.noncovered, 0, nonProp));
+        nonPayout = nonTake.payout;
+        nonLine = singleBasis("중증 비급여", state.noncovered, 0, 30, nonTake);
+        if (state.visit === "inpatient") {
+          const nonSelf = state.noncovered - nonPayout;
+          let cap = "상급·종합병원 입원이면 중증 비급여 연 본인부담 상한 500만 원. 영수증 1건이라 상한은 적용하지 않습니다.";
+          if (nonSelf > 5000000) cap += " 이번 비급여 본인부담 " + won(nonSelf) + "은 500만 원을 넘습니다.";
+          badges.push({ tone: "info", text: cap });
+        }
+      } else {
+        const nonFlat = isOutpatient(state.visit) ? 50000 : 0;
+        const nonProp = part(state.noncovered, 50);
+        const nonTake = Object.assign({ proportional: nonProp }, takeDeduct(state.noncovered, nonFlat, nonProp));
+        nonPayout = nonTake.payout;
+        const prefix = isOutpatient(state.visit) ? "비중증 통원·약국 비급여" : "비중증 입원 비급여";
+        nonLine = singleBasis(prefix, state.noncovered, nonFlat, 50, nonTake);
+      }
+
+      const coveredPrefix = isOutpatient(state.visit) ? VISIT[state.visit].label + " 급여" : "입원 급여";
+      return pack(
+        5,
+        total,
+        coveredTake.payout + nonPayout,
+        [
+          "급여는 4세대와 같은 기준",
+          singleBasis(coveredPrefix, state.covered, coveredTake.flat, 20, coveredTake),
+          nonLine,
+        ],
+        "급여 " + won(coveredTake.payout) + " + 비급여 " + won(nonPayout),
+        badges
+      );
+    }
+
+
+    function calcSick(state) {
+      const total = state.covered + state.noncovered;
+      const badges = [{ tone: "info", text: "표준 유병력자 실손(70% 보장) 기준입니다. 처방조제(약국)와 3대 비급여 특약은 보장 제외로 계산합니다." }];
+      if (state.visit === "pharmacy") {
+        return pack(
+          6,
+          total,
+          0,
+          ["약국(처방조제)은 유병력자 실손 보장 제외 대상입니다."],
+          "보장 제외",
+          [{ tone: "warn", text: "유병력자 실손은 약국 처방조제비를 보장하지 않습니다." }]
+        );
+      }
+      const is3Special = state.special !== "general";
+      const validNon = is3Special ? 0 : state.noncovered;
+      const target = state.covered + validNon;
+      const flat = state.visit === "inpatient" ? 100000 : 20000;
+      const prop = part(target, 30);
+      const res = takeDeduct(target, flat, prop);
+      const lines = [];
+      if (state.covered > 0 || validNon > 0) {
+        const scopeLabel = state.visit === "inpatient" ? "입원 급여+비급여" : "통원 급여+비급여";
+        lines.push(singleBasis(scopeLabel, target, flat, 30, Object.assign({ proportional: prop }, res)));
+      } else {
+        lines.push("보장 대상 금액 없음 (0원)");
+      }
+      if (is3Special && state.noncovered > 0) {
+        lines.push(SPECIAL[state.special] + " " + won(state.noncovered) + "은 유병력자 실손 미보장(0원)");
+        badges.unshift({ tone: "warn", text: "유병력자 실손은 " + SPECIAL[state.special] + " 등 3대 비급여가 보장되지 않습니다." });
+      }
+      return pack(6, total, res.payout, lines, "공제 후 70% 보장", badges);
+    }
+
+    function compute(state) {
+      return [calc1(state), calc2(state), calc3(state), calc4(state), calc5(state), calcSick(state)];
+    }
+
+    function selectionHint(state) {
+      if (isExcluded(state)) {
+        return "5세대 비중증은 이 비급여를 보장 제외(0원)로 계산합니다. 3세대는 특약으로 2만 원과 30% 중 큰 금액을 공제합니다.";
+      }
+      if (state.special === "mri") {
+        return "3세대 비급여 MRI는 특약(2만 원과 30% 중 큰 금액)입니다. 5세대 비중증은 50%, 중증은 70%로 계산합니다.";
+      }
+      if (state.severity === "severe") {
+        return "5세대 중증 비급여는 70%입니다. 입원을 고르면 상급·종합병원 연 본인부담 상한 500만 원 안내가 붙습니다. 도수·주사 보장 제외는 비중증에만 적용합니다.";
+      }
+      return "통원·약국은 정액 공제와 비례 공제 중 큰 금액을 뺍니다. 4세대·5세대 급여 통원 정액은 의원·병원·약국 1만 원, 상급·종합 2만 원입니다.";
+    }
+
+    function summaryText(results, total) {
+      if (total <= 0) return "급여 본인부담금 또는 비급여 금액을 입력하면 세대별 예상 수령액을 비교합니다.";
+      const max = Math.max.apply(null, results.map(function (r) { return r.payout; }));
+      const min = Math.min.apply(null, results.map(function (r) { return r.payout; }));
+      const top = results.filter(function (r) { return r.payout === max; }).map(function (r) { return r.name; }).join("·");
+      const bottom = results.filter(function (r) { return r.payout === min; }).map(function (r) { return r.name; }).join("·");
+      if (max === min) return "입력 합계 " + won(total) + " · 6개 유형 예상 수령액이 " + won(max) + "으로 같습니다.";
+      return "입력 합계 " + won(total) + " · 가장 큼 " + top + " " + won(max) + " · 가장 작음 " + bottom + " " + won(min) + " · 차이 " + won(max - min);
+    }
+
+    function buildCopy(results, state) {
+      const total = state.covered + state.noncovered;
+      const lines = [
+        "[실손의료비 세대별 예상 수령액]",
+        "진료: " + VISIT[state.visit].label,
+        "중증 여부: " + SEVERITY[state.severity],
+        "비급여 유형: " + SPECIAL[state.special],
+        "급여 본인부담 " + won(state.covered) + " / 비급여 " + won(state.noncovered) + " / 합계 " + won(total),
+        "",
+      ];
+      results.forEach(function (r) {
+        lines.push(r.name + " (" + r.tag + "): 수령 " + won(r.payout) + " / 본인부담 " + won(r.selfPay));
+        r.lines.forEach(function (line) { lines.push("- " + line); });
+      });
+      lines.push("");
+      lines.push(summaryText(results, total));
+      lines.push("");
+      lines.push("※ 약관 가입 시기·특약 구성에 따라 실제 지급액과 다를 수 있습니다.");
+      lines.push("※ 1회·연간 한도, 비급여 할증, 연간 본인부담 상한 누적은 이 계산에 반영하지 않았습니다.");
+      return lines.join("\n");
+    }
+
+    function badgeClass(tone) {
+      if (tone === "warn") return "border-amber-200 bg-amber-50 text-amber-950";
+      return "border-sky-200 bg-sky-50 text-sky-950";
+    }
+
+    function render() {
+      const state = readState();
+      const total = state.covered + state.noncovered;
+      const results = compute(state);
+      const max = Math.max.apply(null, results.map(function (r) { return r.payout; }));
+      const active = total > 0 && max > 0;
+      const leaderCount = results.filter(function (r) { return r.payout === max; }).length;
+
+      document.getElementById("selection-hint").textContent = selectionHint(state);
+      document.getElementById("summary").textContent = summaryText(results, total);
+      document.getElementById("quick-result").textContent = total > 0
+        ? summaryText(results, total)
+        : "입력 합계 0원";
+
+      const ranked = results.slice().sort(function (a, b) {
+        return b.payout - a.payout || a.id - b.id;
+      });
+      document.getElementById("chart").innerHTML = ranked.map(function (r, index) {
+        let width = max > 0 ? (r.payout / max) * 100 : 0;
+        if (r.payout > 0 && width < 2) width = 2;
+        const delta = active && r.payout < max ? "최고액보다 " + won(max - r.payout) + " 적음" : (active ? "가장 큼" : "금액 입력 대기");
+        const bar = r.payout === max && active ? "bg-[#0B1F3A]" : "bg-sky-500";
+        return ''
+          + '<div>'
+          + '<div class="mb-1 flex items-baseline justify-between gap-3 text-sm">'
+          + '<span class="font-semibold">' + (index + 1) + '위 · ' + r.name + ' <span class="font-normal text-slate-500">' + r.period + '</span></span>'
+          + '<span class="tabular-nums font-bold">' + won(r.payout) + '</span>'
+          + '</div>'
+          + '<div class="h-3 overflow-hidden rounded-full bg-slate-100" role="img" aria-label="' + r.name + ' ' + won(r.payout) + '">'
+          + '<div class="bar-fill h-full rounded-full ' + bar + '" style="width:' + width + '%"></div>'
+          + '</div>'
+          + '<p class="mt-1 text-xs text-slate-500">' + delta + '</p>'
+          + '</div>';
+      }).join("");
+
+      document.getElementById("cards").innerHTML = results.map(function (r) {
+        const leader = active && r.payout === max;
+        const ring = leader ? "border-sky-400 ring-2 ring-sky-200" : "border-slate-200";
+        const badge = leader
+          ? '<span class="absolute right-4 top-4 rounded-full bg-sky-500 px-2.5 py-1 text-[11px] font-bold text-white">' + (leaderCount > 1 ? "공동 최고" : "최고 수령") + "</span>"
+          : "";
+        const lines = r.lines.map(function (line) {
+          return '<p class="text-xs leading-relaxed text-slate-600">' + line + "</p>";
+        }).join("");
+        const badges = (r.badges || []).map(function (b) {
+          return '<p class="rounded-lg border px-2.5 py-2 text-xs leading-relaxed ' + badgeClass(b.tone) + '">' + b.text + "</p>";
+        }).join("");
+        return ''
+          + '<article data-gen="' + r.id + '" class="relative flex h-full flex-col rounded-2xl border bg-white p-4 shadow-sm ' + ring + '">'
+          + badge
+          + '<p class="text-xs font-semibold text-sky-600">' + r.period + "</p>"
+          + '<h3 class="mt-1 text-lg font-bold">' + r.name + "</h3>"
+          + '<p class="text-xs text-slate-500">' + r.tag + "</p>"
+          + '<p class="mt-4 text-[11px] font-semibold uppercase tracking-wide text-slate-400">예상 수령액</p>'
+          + '<p data-field="payout" class="text-2xl font-bold tabular-nums tracking-tight text-[#0B1F3A]">' + won(r.payout) + "</p>"
+          + '<div class="mt-3 grid grid-cols-2 gap-2 border-t border-slate-100 pt-3">'
+          + '<div><p class="text-[11px] text-slate-500">본인부담금</p><p data-field="self" class="text-sm font-semibold tabular-nums">' + won(r.selfPay) + "</p></div>"
+          + '<div><p class="text-[11px] text-slate-500">지급 구성</p><p class="text-xs leading-snug text-slate-700">' + r.detail + "</p></div>"
+          + "</div>"
+          + '<div class="mt-3 flex-1 space-y-1"><p class="text-[11px] font-semibold text-sky-800">적용 공제 기준</p>' + lines + "</div>"
+          + (badges ? '<div class="mt-3 space-y-2">' + badges + "</div>" : "")
+          + "</article>";
+      }).join("");
+
+      window.__silsonLast = { state: state, results: results, copy: buildCopy(results, state) };
+    }
+
+    function parseMoney(value) {
+      const digits = String(value || "").replace(/\D/g, "").slice(0, 9);
+      return digits ? Number(digits) : 0;
+    }
+
+    function formatMoneyInput(el) {
+      const digits = el.value.replace(/\D/g, "").replace(/^0+(?=\d)/, "").slice(0, 9);
+      el.value = digits ? Number(digits).toLocaleString("ko-KR") : "";
+    }
+
+    function readState() {
+      const visitBtn = document.querySelector('[data-group="visit"][aria-pressed="true"]');
+      const sevBtn = document.querySelector('[data-group="severity"][aria-pressed="true"]');
+      const specBtn = document.querySelector('[data-group="special"][aria-pressed="true"]');
+      return {
+        visit: visitBtn ? visitBtn.dataset.value : "clinic",
+        severity: sevBtn ? sevBtn.dataset.value : "mild",
+        special: specBtn ? specBtn.dataset.value : "general",
+        covered: parseMoney(document.getElementById("covered").value),
+        noncovered: parseMoney(document.getElementById("noncovered").value),
+      };
+    }
+
+    function paintPressed(group, value) {
+      document.querySelectorAll('[data-group="' + group + '"]').forEach(function (btn) {
+        btn.setAttribute("aria-pressed", btn.dataset.value === value ? "true" : "false");
+      });
+    }
+
+    function showCopyPreview(text, message) {
+      const status = document.getElementById("copy-status");
+      let box = document.getElementById("copy-preview-box");
+      if (!box) {
+        box = document.createElement("pre");
+        box.id = "copy-preview-box";
+        box.className = "mt-3 rounded-xl border border-slate-200 bg-slate-50 p-4 text-xs leading-relaxed text-slate-700";
+        box.style.whiteSpace = "pre-wrap";
+        box.style.userSelect = "text";
+        box.style.webkitUserSelect = "text";
+        status.parentNode.appendChild(box);
+      }
+      box.textContent = text;
+      status.textContent = message;
+    }
+
+    function copyResult() {
+      const text = window.__silsonLast ? window.__silsonLast.copy : "";
+      const status = document.getElementById("copy-status");
+      if (!text) {
+        status.textContent = "금액을 입력하면 복사할 문구가 만들어집니다.";
+        return;
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          status.textContent = "복사했습니다. 원하는 곳에 붙여넣으세요.";
+        }).catch(function () {
+          showCopyPreview(text, "자동 복사가 막혀 있습니다. 아래 문구를 길게 눌러 복사하세요.");
+        });
+        return;
+      }
+      showCopyPreview(text, "아래 문구를 길게 눌러 복사하세요.");
+    }
+
+    function selfCheck() {
+      const errors = [];
+      const cases = [
+        { name: "clinic-general", input: { visit: "clinic", severity: "mild", special: "general", covered: 20000, noncovered: 100000 }, expect: { 1: 115000, 2: 108000, 3: 98000, 4: 80000, 5: 60000 } },
+        { name: "clinic-manual", input: { visit: "clinic", severity: "mild", special: "manual", covered: 20000, noncovered: 100000 }, expect: { 1: 115000, 2: 108000, 3: 80000, 4: 80000, 5: 10000 } },
+        { name: "inpatient-severe-mri", input: { visit: "inpatient", severity: "severe", special: "mri", covered: 100000, noncovered: 1000000 }, expect: { 1: 1100000, 2: 990000, 3: 790000, 4: 780000, 5: 780000 } },
+        { name: "pharmacy-small", input: { visit: "pharmacy", severity: "mild", special: "general", covered: 5000, noncovered: 3000 }, expect: { 1: 3000, 2: 0, 3: 0, 4: 0, 5: 0 } },
+        { name: "tertiary-covered-only", input: { visit: "tertiary", severity: "mild", special: "general", covered: 100000, noncovered: 0 }, expect: { 1: 95000, 2: 80000, 3: 80000, 4: 80000, 5: 80000 } },
+        { name: "hospital-both", input: { visit: "hospital", severity: "mild", special: "general", covered: 100000, noncovered: 100000 }, expect: { 1: 195000, 2: 180000, 3: 170000, 4: 150000, 5: 130000 } },
+        { name: "inpatient-injection", input: { visit: "inpatient", severity: "mild", special: "injection", covered: 0, noncovered: 40000 }, expect: { 1: 40000, 2: 36000, 3: 20000, 4: 28000, 5: 0 } },
+        { name: "severe-manual", input: { visit: "clinic", severity: "severe", special: "manual", covered: 0, noncovered: 100000 }, expect: { 1: 95000, 2: 90000, 3: 70000, 4: 70000, 5: 70000 } },
+        { name: "mild-inpatient-40k", input: { visit: "inpatient", severity: "mild", special: "general", covered: 0, noncovered: 40000 }, expect: { 5: 20000 } },
+        { name: "mild-out-40k", input: { visit: "clinic", severity: "mild", special: "general", covered: 0, noncovered: 40000 }, expect: { 5: 0 } },
+        { name: "cap-not-applied", input: { visit: "inpatient", severity: "severe", special: "general", covered: 0, noncovered: 20000000 }, expect: { 5: 14000000 } },
+        { name: "round-inpatient", input: { visit: "inpatient", severity: "mild", special: "general", covered: 333, noncovered: 0 }, expect: { 2: 300 } },
+        { name: "sick-clinic", input: { visit: "clinic", severity: "mild", special: "general", covered: 20000, noncovered: 100000 }, expect: { 6: 84000 } },
+        { name: "sick-pharmacy", input: { visit: "pharmacy", severity: "mild", special: "general", covered: 10000, noncovered: 0 }, expect: { 6: 0 } },
+      ];
+
+      function checkIdentity(input) {
+        const total = input.covered + input.noncovered;
+        compute(input).forEach(function (row) {
+          if (row.payout + row.selfPay !== total) errors.push("identity " + JSON.stringify(input) + " gen" + row.id);
+          if (row.payout < 0 || row.selfPay < 0) errors.push("negative gen" + row.id);
+        });
+      }
+
+      cases.forEach(function (item) {
+        const rows = compute(item.input);
+        Object.keys(item.expect).forEach(function (id) {
+          const got = rows.find(function (row) { return row.id === Number(id); }).payout;
+          if (got !== item.expect[id]) errors.push(item.name + " gen" + id + " expected " + item.expect[id] + " got " + got);
+        });
+        checkIdentity(item.input);
+      });
+
+      const banner = document.getElementById("check-banner");
+      if (errors.length) {
+        banner.hidden = false;
+        banner.classList.remove("hidden");
+        banner.textContent = "계산 검증 오류: " + errors.join(" | ");
+      }
+      return errors;
+    }
+
+    function init() {
+      document.querySelectorAll(".choice").forEach(function (btn) {
+        if (!btn.hasAttribute("aria-pressed")) btn.setAttribute("aria-pressed", "false");
+        btn.addEventListener("click", function () {
+          paintPressed(btn.dataset.group, btn.dataset.value);
+          render();
+        });
+      });
+
+      ["covered", "noncovered"].forEach(function (id) {
+        const el = document.getElementById(id);
+        el.addEventListener("input", function () {
+          formatMoneyInput(el);
+          render();
+        });
+      });
+
+      document.getElementById("reset-btn").addEventListener("click", function () {
+        paintPressed("visit", "clinic");
+        paintPressed("severity", "mild");
+        paintPressed("special", "general");
+        document.getElementById("covered").value = "";
+        document.getElementById("noncovered").value = "";
+        document.getElementById("copy-status").textContent = "";
+        render();
+      });
+
+      document.querySelectorAll("[data-copy]").forEach(function (btn) {
+        btn.addEventListener("click", copyResult);
+      });
+
+      render();
+      selfCheck();
+    }
+
+    init();
+  </script>
+</body>
+</html>
