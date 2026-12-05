@@ -105,6 +105,7 @@
     .text-sky-100\/90 { color: rgba(224, 242, 254, 0.9); }
     .text-sky-200\/90 { color: rgba(186, 230, 253, 0.9); }
     .text-sky-300 { color: #7dd3fc; }
+    .text-sky-300\/80 { color: rgba(125, 211, 252, 0.8); }
     .text-sky-600 { color: #0284c7; }
     .text-sky-700 { color: #0369a1; }
     .text-sky-800 { color: #075985; }
@@ -294,6 +295,7 @@
   <footer class="mt-auto bg-[#0B1F3A] px-4 py-5 text-center sm:px-6">
     <p class="text-sm font-semibold text-white">약관 가입 시기·특약 구성에 따라 실제 지급액과 다를 수 있습니다.</p>
     <p class="mt-1 text-xs leading-relaxed text-sky-200/90">1회·연간 한도, 직전년도 비급여 실적 할증, 연간 본인부담 상한 누적은 이 계산에 반영하지 않았습니다.</p>
+    <p id="visit-counter" class="mt-2 text-xs text-sky-300/80 tabular-nums"></p>
   </footer>
 
   <script>
@@ -829,6 +831,51 @@
       return errors;
     }
 
+    const COUNTER_BASE = "https://abacus.jasoncameron.dev";
+    const COUNTER_NS = "hyeoncmoon-joint-office-silson";
+
+    function counterTodayKey() {
+      return "d" + new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10).replace(/-/g, "");
+    }
+
+    function counterFetch(path) {
+      return fetch(COUNTER_BASE + path, { cache: "no-store" })
+        .then(function (res) {
+          if (!res.ok) return null;
+          return res.json();
+        })
+        .then(function (data) {
+          return data && typeof data.value === "number" ? data.value : null;
+        })
+        .catch(function () { return null; });
+    }
+
+    function initVisitCounter() {
+      const el = document.getElementById("visit-counter");
+      if (!el) return;
+      const todayKey = counterTodayKey();
+      const storeKey = "silson_counted_" + todayKey;
+      let counted = false;
+      try { counted = sessionStorage.getItem(storeKey) === "1"; } catch (e) { counted = false; }
+
+      const mode = counted ? "get" : "hit";
+      Promise.all([
+        counterFetch("/" + mode + "/" + COUNTER_NS + "/" + todayKey),
+        counterFetch("/" + mode + "/" + COUNTER_NS + "/total")
+      ]).then(function (vals) {
+        const todayVal = vals[0];
+        const totalVal = vals[1];
+        if (!counted && typeof todayVal === "number" && typeof totalVal === "number") {
+          try { sessionStorage.setItem(storeKey, "1"); } catch (e) {}
+        }
+        if (typeof todayVal === "number" && typeof totalVal === "number") {
+          el.textContent = "오늘 방문 " + todayVal.toLocaleString("ko-KR") + "회 · 누적 방문 " + totalVal.toLocaleString("ko-KR") + "회";
+        } else {
+          el.textContent = "";
+        }
+      });
+    }
+
     function init() {
       document.querySelectorAll(".choice").forEach(function (btn) {
         if (!btn.hasAttribute("aria-pressed")) btn.setAttribute("aria-pressed", "false");
@@ -862,6 +909,7 @@
 
       render();
       selfCheck();
+      initVisitCounter();
     }
 
     init();
